@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -45,7 +45,7 @@
       }
 
       .fig h3 {
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         letter-spacing: -0.03em;
         margin: 0 0 14px;
       }
@@ -108,7 +108,7 @@
         justify-content: center;
         scroll-snap-align: center;
         color: var(--muted);
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         font-size: 1rem;
         opacity: 0.5;
         cursor: pointer;
@@ -134,7 +134,7 @@
       }
       .configurator-readout strong {
         display: block;
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         font-size: 1.3rem;
         color: var(--rust);
       }
@@ -190,7 +190,7 @@
             solid. So I built the thing I couldn't find: a script that takes
             an inlet size, an outlet size, a schedule, and a type — concentric
             or eccentric — and produces a genuine B-rep solid, exported as
-            STEP. Every dimension is sourced and cited, not guessed, and the
+            STEP. Pipe diameters, wall thicknesses and reducer lengths are sourced and cited; the straight-end length is an approximation (see the limits below). The
             output has been checked against real manufacturer parts, not just
             trusted on faith.
           </p>
@@ -199,7 +199,7 @@
         <div class="stat-grid">
           <div class="stat"><strong>128</strong><span>parts generated across concentric + eccentric, 0 geometry failures</span></div>
           <div class="stat"><strong>3</strong><span>real McMaster-Carr STEP files checked against — matched within the agreed tolerance</span></div>
-          <div class="stat"><strong>10–34&nbsp;mm</strong><span>straight-hub length measured on real parts — no single value holds across sizes, and that's stated, not hidden</span></div>
+          <div class="stat"><strong>8–34&nbsp;mm</strong><span>straight-hub length measured on real parts — no single value holds across sizes, and that's stated, not hidden</span></div>
           <div class="stat"><strong>±12%</strong><span>pressure-rating tolerance, driven by ASME's mill-tolerance allowance, not measurement slop</span></div>
         </div>
       </section>
@@ -260,7 +260,7 @@
           <li><strong>Local vs. world coordinates.</strong> CadQuery's <code>revolve()</code> takes its axis in the workplane's local frame, not global coordinates. The first attempt silently revolved around the wrong axis — caught by checking the bounding box against what it should have been, not by trusting the code compiled.</li>
           <li><strong>Booleans don't hand back what you'd expect.</strong> <code>fuse()</code> and <code>cut()</code> return a <code>Compound</code> wrapper even for a single solid, unlike <code>revolve()</code>'s bare <code>Solid</code>. A validity check written for one didn't work for the other until it unwrapped and checked what was actually inside.</li>
           <li><strong>The flush side of an eccentric reducer isn't flat.</strong> It's tangent along one line and curves away immediately on either side — confirmed by probing the actual solid, not assumed from the construction. Real fittings work the same way; it's not a modeling shortcut.</li>
-          <li><strong>Hub length isn't one number.</strong> Three real manufacturer parts measured 7.6&nbsp;mm, 10.2&nbsp;mm, and 33.9&nbsp;mm of straight land before the taper starts — for the same nominal size range. No pattern found, so none is claimed.</li>
+          <li><strong>Hub length isn't one number.</strong> Three real manufacturer parts measured 7.6&nbsp;mm, 10.2&nbsp;mm, and 33.9&nbsp;mm of straight land before the taper starts. Two of them share the same nominal size (4×2 in), yet measured 10.2&nbsp;mm and 33.9&nbsp;mm; the third is 8×4 in. No pattern found, so none is claimed.</li>
         </ul>
       </section>
 
@@ -363,8 +363,8 @@
           This is student work, not a certified engineering deliverable.
         </p>
         <ul class="limits">
-          <li>Hub (straight-land) length isn't reliably sourced across the size range. Three real parts measured 7.6&nbsp;mm, 10.2&nbsp;mm, and 33.9&nbsp;mm — no size or type pattern found. One shared default is used everywhere; treat hub-sensitive numbers (volume, mass, center of mass) as approximate.</li>
-          <li>No weld bevel or transition fillet modeling. Real parts have both — confirmed by inspecting the manufacturer STEP files directly — but neither is sourced precisely enough to model without guessing a number.</li>
+          <li>Hub (straight-land) length isn't reliably sourced across the size range. Three real parts measured 7.6&nbsp;mm, 10.2&nbsp;mm, and 33.9&nbsp;mm — no size or type pattern found. One shared default, taken from a single measured part, is used everywhere; treat hub-sensitive numbers (volume, mass, center of mass) as approximate.</li>
+          <li>Weld bevels are modeled on the eccentric parts only, scaled from one measured part and skipped where the wall is too thin. Concentric parts have no bevel, and no part has transition fillets. Real parts have both — confirmed by inspecting the manufacturer STEP files directly.</li>
           <li>The pressure rating (ASME B31.3, ASTM A106 Grade B) is a straight-pipe-equivalent value per end, inherited via the code's acceptance of B16.9 fittings — not a derived stress analysis of the cone itself. Single material only.</li>
           <li>No standard, drawing, or datasheet found anywhere treats the transition's cone angle as a controlled dimension. Real manufactured parts span roughly 3° to the upper 30s° with no documented ceiling — flagged for review where a generated part sits well outside that range, not auto-rejected against an invented number.</li>
           <li>As of this writing: the dimensioned/toleranced drawing for one size hasn't been completed, and the generator hasn't been used on an actual design yet. Both are in progress, not done.</li>

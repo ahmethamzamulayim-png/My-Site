@@ -191,7 +191,7 @@
       const dl = document.getElementById("rv-download");
       if (dl) {
         dl.textContent = window.t
-          ? window.t("Library unavailable — view on GitHub", "Kütüphane yüklenemedi — GitHub'da gör")
+          ? window.t("Library unavailable — view on GitHub", "Kütüphane kullanılamıyor — modeller GitHub'da")
           : "Library unavailable — view on GitHub";
         dl.href = "https://github.com/ahmethamzamulayim-png/pipe-reducer-generator";
         dl.removeAttribute("download");

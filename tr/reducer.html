@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Boru Redüksiyon Üretici | Ahmet Hamza Mülayim</title>
-    <meta name="description" content="ASME B16.9 boru redüksiyonları için parametrik bir CadQuery üretici — gerçek B-rep STEP katıları, kaynaklı boyutlar, üretici parçalarına karşı doğrulanmış." />
+    <meta name="description" content="ASME B16.9 boru redüksiyonları için parametrik bir CadQuery üreteci — gerçek B-rep STEP katıları, kaynağı belirtilmiş ölçüler, üretici parçalarına karşı doğrulanmış." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b5502e'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E" />
     <link rel="canonical" href="https://ahmethmzamlym.engineer/tr/reducer" />
     <link rel="alternate" hreflang="en" href="https://ahmethmzamlym.engineer/reducer" />
@@ -12,7 +12,7 @@
     <link rel="alternate" hreflang="x-default" href="https://ahmethmzamlym.engineer/reducer" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Boru Redüksiyon Üretici | Ahmet Hamza Mülayim" />
-    <meta property="og:description" content="ASME B16.9 boru redüksiyonları için parametrik bir CadQuery üretici — gerçek B-rep STEP katıları, kaynaklı boyutlar, üretici parçalarına karşı doğrulanmış." />
+    <meta property="og:description" content="ASME B16.9 boru redüksiyonları için parametrik bir CadQuery üreteci — gerçek B-rep STEP katıları, kaynağı belirtilmiş ölçüler, üretici parçalarına karşı doğrulanmış." />
     <meta property="og:url" content="https://ahmethmzamlym.engineer/tr/reducer" />
     <meta property="og:image" content="https://ahmethmzamlym.engineer/assets/img/og/reducer.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -45,7 +45,7 @@
       }
 
       .fig h3 {
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         letter-spacing: -0.03em;
         margin: 0 0 14px;
       }
@@ -108,7 +108,7 @@
         justify-content: center;
         scroll-snap-align: center;
         color: var(--muted);
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         font-size: 1rem;
         opacity: 0.5;
         cursor: pointer;
@@ -134,7 +134,7 @@
       }
       .configurator-readout strong {
         display: block;
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         font-size: 1.3rem;
         color: var(--rust);
       }
@@ -172,7 +172,7 @@
         </span>
       </a>
       <nav class="site-nav">
-        <a href="/tr/#projects">← Portfolyo</a>
+        <a href="/tr/#projects">← Portföy</a>
         <a href="https://github.com/ahmethamzamulayim-png/pipe-reducer-generator" target="_blank" rel="noreferrer">GitHub →</a>
         <a class="lang-toggle" href="/reducer">EN</a>
       </nav>
@@ -181,64 +181,36 @@
     <main id="main">
       <section class="section" data-reveal>
         <div class="section-heading">
-          <p class="eyebrow">CAD Otomasyonu · Ağu 2026</p>
-          <h1>Gerçek, kaynaklanabilir geometri üreten bir boru redüksiyon üretici.</h1>
-          <p class="hero-text">
-            Bir proje için eksantrik redüksiyon modellerine ihtiyacım vardı ve
-            düzgün, ücretsiz bir kaynak bulamadım — piyasada olanların çoğu
-            birkaç ölçüyle sınırlı, yanlış et kalınlığına sahip ya da katı
-            görünen ama aslında mesh olan dosyalardı. Ben de bulamadığım şeyi
-            yaptım: bir giriş ölçüsü, bir çıkış ölçüsü, bir şedül ve bir tip —
-            konsantrik ya da eksantrik — alıp gerçek bir B-rep katı üreten ve
-            STEP olarak dışa aktaran bir script. Her boyut kaynaklı ve
-            referanslı, tahmin edilmiş değil; ve çıktı sadece güvenilerek değil,
-            gerçek üretici parçalarına karşı kontrol edilerek doğrulandı.
-          </p>
+          <p class="eyebrow">CAD Otomasyonu · Ağustos 2026</p>
+          <h1>Boru redüksiyonları için gerçek, kaynaklanabilir geometri üreten bir üreteç.</h1>
+          <p class="hero-text">Bir proje için eksantrik redüksiyon modellerine ihtiyacım vardı ve düzgün bir ücretsiz kaynak bulamadım; bulduklarım ya birkaç boyutla sınırlıydı, ya et kalınlığı yanlıştı ya da gerçek bir katı değil, yalnızca yüzey ağıydı (mesh). Bu yüzden kendim bir program yazdım. Program giriş ve çıkış boyutunu, et kalınlığı sınıfını (schedule) ve tipi (konsantrik veya eksantrik) alıyor, gerçek bir B-rep katı üretip STEP olarak dışa aktarıyor. Boru çapı, et kalınlığı ve redüksiyon boyunun kaynağı belirtiliyor; düz uç uzunluğu ise yaklaşık bir değer (bkz. aşağıdaki sınırlamalar). Çıktıyı da gerçek üretici parçalarıyla karşılaştırarak doğruladım.</p>
         </div>
 
         <div class="stat-grid">
-          <div class="stat"><strong>128</strong><span>konsantrik + eksantrik toplamında üretilen parça, 0 geometri hatası</span></div>
-          <div class="stat"><strong>3</strong><span>karşılaştırılan gerçek McMaster-Carr STEP dosyası — üzerinde anlaşılan tolerans içinde eşleşti</span></div>
-          <div class="stat"><strong>10–34&nbsp;mm</strong><span>gerçek parçalarda ölçülen düz boyun uzunluğu — tüm ölçülerde geçerli tek bir değer yok, ve bu gizlenmiyor</span></div>
-          <div class="stat"><strong>±%12</strong><span>basınç değeri toleransı — ölçüm hatasından değil, ASME'nin fabrikasyon toleransından kaynaklanıyor</span></div>
+          <div class="stat"><strong>128</strong><span>konsantrik + eksantrik üretilen parça, 0 geometri hatası</span></div>
+          <div class="stat"><strong>3</strong><span>karşılaştırılan gerçek McMaster-Carr STEP dosyası — önceden belirlenen tolerans içinde eşleşti</span></div>
+          <div class="stat"><strong>8–34 mm</strong><span>gerçek parçalarda ölçülen düz uç uzunluğu — tüm boyutlar için geçerli tek bir değer yok</span></div>
+          <div class="stat"><strong>±%12</strong><span>ASME'nin hadde (mill) tolerans payından kaynaklanan basınç derecesi toleransı, ölçüm hatasından değil</span></div>
         </div>
       </section>
 
       <section class="section" data-reveal>
         <div class="section-heading">
           <p class="eyebrow">Yöntem</p>
-          <h2>İki şekil, bir katı oluşturmanın iki farklı yolu.</h2>
+          <h2>İki şekil, katı model oluşturmanın iki farklı yolu.</h2>
         </div>
         <div class="step-grid">
           <article class="step">
-            <h3><small>Konsantrik</small>Tek bir revolve</h3>
-            <p>
-              Konsantrik bir redüksiyon bir dönel cisimdir, bu yüzden merkez
-              eksen etrafında tek bir profil döndürülerek (revolve) oluşturulur.
-              Bu sadece daha basit değil — aynı zamanda kesindir: koni ve
-              silindir yüzeyleri STEP dosyasında gerçek analitik geometri
-              (CONE, CYLINDER) olarak çıkar, bir yaklaşıklık olarak değil.
-            </p>
+            <h3><small>Konsantrik</small>Tek bir döndürme (revolve)</h3>
+            <p>Konsantrik bir redüksiyon bir dönel cisimdir, bu yüzden bir profilin merkez çizgisi etrafında tek bir dönüşü olarak oluşturulur. Bu sadece daha basit değil — aynı zamanda kesin: koni ve silindir yüzeyleri bir yaklaşım değil, gerçek analitik geometri (STEP dosyasında CONE, CYLINDER) olarak çıkar.</p>
           </article>
           <article class="step">
-            <h3><small>Eksantrik</small>Loft, sonra kes</h3>
-            <p>
-              Eksantrik bir redüksiyon eksenel simetrik değildir — etrafında
-              döndürülecek tek bir eksen yoktur. Ofsetli daireler arasında bir
-              loft olarak, eşleşen boş bir loft'tan kesilerek oluşturulur.
-              Geçiş yüzeyi bir koni değil, bir NURBS yaması olarak çıkar —
-              kılavuz çizgilerin paylaştığı tek bir tepe noktası yoktur.
-            </p>
+            <h3><small>Eksantrik</small>Önce loft, sonra kesme</h3>
+            <p>Eksantrik bir redüksiyon eksen simetrik değildir; etrafında dönecek tek bir eksen yoktur. Bu, ofsetli daireler arasında bir loft olarak inşa edilir ve eşleşen içi boş bir lofttan kesilir. Geçiş yüzeyi bir koni değil, bir NURBS yaması olarak çıkar; yüzeyi doğuran çizgilerin paylaştığı tek bir tepe noktası yoktur.</p>
           </article>
           <article class="step">
-            <h3><small>Kaynak</small>Her boyut referanslı</h3>
-            <p>
-              Boru dış çapı/et kalınlığı (ASME B36.10M/19M) ve redüksiyon
-              uzunluğu (ASME B16.9) ayrı, çapraz kontrolü yapılmış tablolarda
-              yaşar; ölçü ve şedüle göre birleştirilir. Hiçbir şey hafızadan
-              yazılmadı — her satır, geldiği kaynağı tam sayfasına ya da veri
-              setine kadar taşır.
-            </p>
+            <h3><small>Kaynak</small>Her ölçünün kaynağı belirtilmiş</h3>
+            <p>Boru dış çapı ve et kalınlığı (ASME B36.10M/19M) ve redüksiyon uzunluğu (ASME B16.9) ayrı, çapraz kontrol edilmiş tablolarda yer alır ve boyut ve et kalınlığı sınıfıyla (schedule) birleştirilir. Hiçbir şey ezberden yazılmaz — her satır, geldiği sayfa veya veri setine kadar kaynağını taşır.</p>
           </article>
         </div>
       </section>
@@ -246,75 +218,47 @@
       <section class="section" data-reveal>
         <div class="section-heading">
           <p class="eyebrow">Nasıl inşa edildi</p>
-          <h2>Birlikte, faz faz inşa edildi — hatalar dahil.</h2>
+          <h2>Geliştirme aşamaları ve yakalanan hatalar.</h2>
         </div>
-        <p class="hero-text">
-          Bu tek seferde yazılmadı. Kapılı fazlardan geçti — araç zincirini
-          kanıtla, sabit kodlanmış tek bir parça, gerçek boyut verisi, üretici,
-          gerçek parçalara karşı doğrulama, bir basınç değeri, geometri sağlık
-          kontrolleri — her biri bir sonrakine geçmeden önce kontrol edildi.
-          Yol boyunca yakalanan birkaç gerçek hata, çünkü bunlar bitmiş koddan
-          çok, kernel'in gerçekte nasıl çalıştığı hakkında bir şeyler söylüyor:
-        </p>
+        <p class="hero-text">Bu bir seferde yazılmadı. Araç zincirini kanıtlama, tek bir sabit kodlu parça, gerçek boyut verileri, üreteç, gerçek parçalara karşı doğrulama, bir basınç derecesi, geometri mantık kontrolleri gibi aşamalı evrelerden geçti. Bunların her biri bir sonrakine geçmeden önce kontrol edildi. Yolda yakalanan gerçek hatalardan birkaçı, çünkü bunlar bitmiş koddan daha çok çekirdeğin gerçekte nasıl çalıştığını anlatıyor:</p>
         <ul class="limits">
-          <li><strong>Yerel ve global koordinatlar.</strong> CadQuery'nin <code>revolve()</code> fonksiyonu eksenini çalışma düzleminin yerel çerçevesinde alır, global koordinatlarda değil. İlk deneme sessizce yanlış eksen etrafında döndü — bu, kodun derlendiğine güvenilerek değil, sınırlayıcı kutunun olması gerekenle karşılaştırılmasıyla yakalandı.</li>
-          <li><strong>Boole işlemleri beklediğinizi geri vermez.</strong> <code>fuse()</code> ve <code>cut()</code>, <code>revolve()</code>'un çıplak bir <code>Solid</code> döndürmesinin aksine, tek bir katı için bile bir <code>Compound</code> sarmalayıcısı döndürür. Biri için yazılan bir geçerlilik kontrolü, açılıp içinde gerçekte ne olduğu kontrol edilene kadar diğeri için çalışmadı.</li>
-          <li><strong>Eksantrik bir redüksiyonun düz görünen yüzü aslında düz değil.</strong> Tek bir çizgi boyunca teğettir ve her iki yanında hemen kavis yapar — bu, yapıdan varsayılarak değil, gerçek katı problanarak doğrulandı. Gerçek parçalar da aynı şekilde çalışır; bu bir modelleme kestirmesi değil.</li>
-          <li><strong>Boyun uzunluğu tek bir sayı değil.</strong> Üç gerçek üretici parçası, koninin başlamasından önce 7.6&nbsp;mm, 10.2&nbsp;mm ve 33.9&nbsp;mm düz boyun ölçtü — aynı nominal ölçü aralığı için. Bir örüntü bulunamadı, bu yüzden hiçbiri iddia edilmiyor.</li>
+          <li><strong>Yerel ve dünya koordinatları.</strong> CadQuery'nin <code>revolve()</code> ekseni, global koordinatlar yerine çalışma düzleminin yerel çerçevesinde yer alıyor. İlk deneme sessizce yanlış eksen etrafında döndü — derlenen koda güvenmek yerine, sınırlayıcı kutunun olması gerektiği gibi olup olmadığı kontrol edilerek yakalandı.</li>
+          <li><strong>Boolean işlemleri beklediğinizi geri vermiyor.</strong> <code>revolve()</code> doğrudan bir <code>Solid</code> döndürürken, <code>fuse()</code> ve <code>cut()</code> tek bir katı için bile onu bir <code>Compound</code> içine sarılı olarak döndürüyor. Biri için yazılan geçerlilik denetimi, <code>Compound</code> açılıp içindeki katı denetlenene kadar diğerinde çalışmadı.</li>
+          <li><strong>Eksantrik bir redüksiyonun düz tarafı düz değildir.</strong> Bir çizgi boyunca teğet ve hemen her iki tarafta da kıvrımlıdır — bu, yapımından varsayılmak yerine gerçek katının yoklanmasıyla doğrulanmıştır. Gerçek bağlantı parçaları da aynı şekilde çalışır; bu bir modelleme kısayolu değildir.</li>
+          <li><strong>Düz uç uzunluğu tek bir sayı değil.</strong> Üç gerçek üretici parçasında, konik kısım başlamadan önce 7,6 mm, 10,2 mm ve 33,9 mm düz kısım ölçüldü. İkisinin nominal boyutu aynı (4×2 inç) olduğu hâlde biri 10,2 mm, diğeri 33,9 mm çıktı; üçüncüsü 8×4 inç. Belirli bir kural bulamadım, bu yüzden bir kural da öne sürmüyorum.</li>
         </ul>
       </section>
 
       <section class="section" data-reveal>
         <div class="section-heading">
-          <p class="eyebrow">İçeride ne var</p>
-          <h2>Koni boyunca akış, görselleştirildi.</h2>
+          <p class="eyebrow">İçindekiler</p>
+          <h2>Daralmadan geçen akış, görselleştirildi.</h2>
         </div>
 
         <div class="fig">
-          <h3>Konsantrik: gövde daraldıkça hız artıyor</h3>
-          <img src="/reducer/flow-concentric.png" alt="Konsantrik bir redüksiyonda büyük uçtan küçük uca hızın mavi'den kırmızıya düzgünce arttığını gösteren SolidWorks Flow Simulation kesit grafiği" loading="lazy" width="891" height="684" />
-          <p>
-            Süreklilik denklemi bunu zorunlu kılar: akış alanı daraldıkça hız
-            buna uyum sağlamak için artar. Burada tam olarak bu var — büyük
-            uçta ~1&nbsp;m/s'den küçük uçta ~11&nbsp;m/s'e temiz, düzgün bir
-            gradyan, hiçbir sürpriz yok.
-          </p>
+          <h3>Konsantrik: iç çap daraldıkça hız artıyor</h3>
+          <img src="/reducer/flow-concentric.png" alt="SolidWorks Flow Simulation kesit çizimi, hızın konsantrik bir redüksiyonun büyük ucundan küçük ucuna doğru, mavi renkten kırmızıya doğru düzgün bir şekilde arttığını gösteriyor" loading="lazy" width="891" height="684" />
+          <p>Süreklilik denklemi da bunu gerektiriyor: akış kesiti küçüldükçe, hızı da buna uyacak şekilde artıyor. Bu da tam olarak öyle — büyük uçta ~1 m/s'den küçük uçta ~11 m/s'ye kadar temiz, pürüzsüz bir eğim, hiçbir sürpriz yok.</p>
         </div>
 
         <div class="fig">
-          <h3>Eksantrik: düz kenar tabloyu değiştiriyor</h3>
-          <img src="/reducer/flow-eccentric.png" alt="Bir eksantrik redüksiyonun SolidWorks Flow Simulation kesit grafiği; hızın eşit dağılmak yerine düz kenar köşesinde yoğunlaştığını gösteriyor" loading="lazy" width="892" height="650" />
-          <p>
-            Aynı fikir, farklı şekil. Bir tarafı "düz" yapan eksantrik ofset
-            (aşağıdaki sınırlamalara bakın) aynı zamanda akışın kesit boyunca
-            eşit hızlanmadığı anlamına da geliyor — hız, konsantrik parçanın
-            gösterdiği düzgün, merkezli gradyan yerine bir köşeye doğru
-            yoğunlaşıyor.
-          </p>
+          <h3>Eksantrik: düz tarafın akışa etkisi</h3>
+          <img src="/reducer/flow-eccentric.png" alt="SolidWorks Flow Simulation kesit çizimi, hızın eşit dağılmak yerine, düz taraf köşesinde yoğunlaştığını gösteriyor" loading="lazy" width="892" height="650" />
+          <p>Aynı fikir, farklı şekil. Bir tarafı "düz" yapan (bkz. aşağıdaki sınırlamalar) eksantrik ofset, akışın kesit boyunca eşit şekilde hızlanmadığı anlamına da geliyor — hız, konsantrik kısımda görülen düz, merkezli gradyan yerine bir köşeye doğru yoğunlaşıyor.</p>
         </div>
 
-        <p class="hero-text" style="margin-top:22px;">
-          Bunların ne olduğu konusunda dürüst olmakta fayda var: fiziğin
-          şeklini göstermeyi amaçlayan, varsayılan mesh ile yapılmış ilk
-          denemeler, doğrulanmış bir CFD çalışması değil. Görsel için iyi,
-          belirli bir sayıyı referans göstermek için değil.
-        </p>
+        <p class="hero-text" style="margin-top:22px;">Bunların ne olduğu konusunda dürüst olmakta fayda var: Bunlar, fiziksel şekli göstermek için yapılan, doğrulanmış bir CFD çalışması olmayan, varsayılan ağ (mesh) ile yapılmış ilk denemeler. Resim için iyi, belirli bir sayıdan alıntı yapmak için değil.</p>
       </section>
 
       <section class="section" data-reveal>
         <div class="section-heading">
-          <p class="eyebrow">Deneyin</p>
-          <h2>Bir ölçü seçin, görün, indirin.</h2>
+          <p class="eyebrow">Canlı deneme</p>
+          <h2>Seçilen boyutun 3D önizlemesi ve dosyası.</h2>
         </div>
-        <p class="hero-text">
-          Buradaki her kombinasyon, yukarıdaki kütüphaneden gerçek, doğrulanmış
-          128 parçadan biri — canlı, kontrolsüz bir hesaplama değil. Görüntüleyicideki
-          mesh sadece bakmak için; gerçek CAD çıktısı indirme düğmesinin
-          getirdiği STEP dosyasıdır.
-        </p>
+        <p class="hero-text">Buradaki her seçenek, önceden üretilip kontrol edilmiş 128 parçadan biri. Ekrandaki model yalnızca önizleme; asıl CAD çıktısı indirilen STEP dosyası.</p>
 
         <div class="configurator">
-          <model-viewer id="rv-viewer" alt="Seçili ASME B16.9 boru redüksiyonunun 3B modeli" camera-controls auto-rotate shadow-intensity="1"></model-viewer>
+          <model-viewer id="rv-viewer" alt="Seçilen ASME B16.9 boru redüksiyonunun 3D modeli" camera-controls auto-rotate shadow-intensity="1"></model-viewer>
 
           <div class="wheel-row">
             <div class="wheel-col">
@@ -338,54 +282,35 @@
             <div><strong id="rv-p">—</strong><span>Anma basıncı (MPa)</span></div>
           </div>
 
-          <a id="rv-download" class="button primary" href="#" download>STEP İndir</a>
+          <a id="rv-download" class="button primary" href="#" download>STEP'i indir</a>
         </div>
       </section>
 
       <section class="section" data-reveal>
         <div class="section-heading">
-          <p class="eyebrow">Sorumluluk Reddi</p>
-          <h2>Bunun kapsamadığı şeyler — kazara değil, kasıtlı olarak.</h2>
+          <p class="eyebrow">Feragatname</p>
+          <h2>Bilerek kapsam dışı bırakılanlar.</h2>
         </div>
-        <p class="hero-text">
-          Bu bölümün ne olduğu ve ne olmadığı konusunda net olmakta fayda var.
-          Üreticinin gerçekten modellediği şeyler içinde, hiçbir şeyin yanlış
-          olduğu tespit edilmedi — gerçek bir üretici parçasına karşı
-          kontrol edilen her dış çap, et kalınlığı ve ofset eşleşti, ve
-          hacim/kütle bakmadan önce üzerinde anlaşılan tolerans içinde kaldı.
-          Aşağıdakiler kapsamla ilgili: henüz güvenilir bir kaynağı olmadığı
-          için kasıtlı olarak dışarıda bırakılan şeyler, ve fabrikasyona
-          hazır olma durumu hakkında bir ifade — hata listesi değil.
-        </p>
-        <p class="hero-text">
-          Bu modeller yalnızca yerleşim ve referans amaçlıdır. Fabrikasyon
-          veya basınçlı servis için kullanmadan önce ilgili standarda (ASME
-          B16.9, B31.3 ve uygulanabilir malzeme spesifikasyonu) karşı
-          doğrulayın. Bu öğrenci çalışmasıdır, sertifikalı bir mühendislik
-          çıktısı değildir.
-        </p>
+        <p class="hero-text">Üretilen modelleri üç gerçek üretici parçasıyla karşılaştırdım: dış çap, et kalınlığı ve eksen kaçıklığı (ofset) eşleşti, hacim ve kütle de önceden belirlediğim toleransın içinde kaldı. Aşağıdakiler hata listesi değil; güvenilir bir kaynağı olmadığı için bilerek kapsam dışında bıraktıklarım ve modellerin imalata uygunluğuyla ilgili notlar.</p>
+        <p class="hero-text">Bu modeller sadece yerleşim ve referans amaçlıdır. Herhangi bir imalat veya basınç hizmeti için kullanılmadan önce geçerli standartlara (ASME B16.9, B31.3 ve ilgili malzeme şartnamesi) göre kontrol edilmeleri gerekir. Bu bir öğrenci çalışmasıdır, sertifikalı bir mühendislik ürünü değildir.</p>
         <ul class="limits">
-          <li>Boyun (düz bölge) uzunluğu, ölçü aralığı boyunca güvenilir şekilde kaynaklanmamıştır. Üç gerçek parça 7.6&nbsp;mm, 10.2&nbsp;mm ve 33.9&nbsp;mm ölçtü — ölçü ya da tipe bağlı bir örüntü bulunamadı. Her yerde tek, paylaşılan bir varsayılan değer kullanılıyor; boyuna duyarlı sayıları (hacim, kütle, kütle merkezi) yaklaşık olarak değerlendirin.</li>
-          <li>Kaynak pahı ya da geçiş dolgusu (fillet) modellenmemiştir. Gerçek parçalarda ikisi de var — üretici STEP dosyaları doğrudan incelenerek doğrulandı — ama ikisi de bir sayı tahmin etmeden modellenecek kadar hassas kaynaklanmamış.</li>
-          <li>Basınç değeri (ASME B31.3, ASTM A106 Grade B), kodun B16.9 bağlantı parçalarını kabul etmesi yoluyla miras alınan, her uç için düz-boru-eşdeğeri bir değerdir — koninin kendisinin türetilmiş bir gerilme analizi değildir. Yalnızca tek malzeme.</li>
-          <li>Hiçbir standart, çizim ya da veri sayfasında geçiş konisinin açısının kontrollü bir boyut olarak ele alındığı bulunamadı. Gerçek üretilmiş parçalar, belgelenmiş bir tavan olmadan kabaca 3°'den 30'lu derecelerin üstüne kadar uzanıyor — üretilen bir parça bu aralığın oldukça dışında kaldığında, uydurulmuş bir sayıya karşı otomatik reddedilmek yerine incelenmek üzere işaretlenir.</li>
-          <li>Bu yazının yazıldığı tarih itibarıyla: tek bir ölçü için boyutlandırılmış/toleranslı çizim henüz tamamlanmadı, ve üretici henüz gerçek bir tasarımda kullanılmadı. İkisi de devam ediyor, bitmiş değil.</li>
+          <li>Düz uç uzunluğunun (konik kısımdan önceki silindirik bölüm) tüm boyut aralığı için güvenilir bir kaynağı yok. Üç gerçek parça 7,6 mm, 10,2 mm ve 33,9 mm olarak ölçüldü — boyuta veya tipe bağlı bir kural bulunamadı. Her yerde, ölçülen tek bir parçadan alınan aynı varsayılan değer kullanılıyor; düz uç uzunluğundan etkilenen değerler (hacim, kütle, kütle merkezi) bu yüzden yaklaşıktır.</li>
+          <li>Kaynak pahı yalnızca eksantrik parçalarda var; ölçülen tek bir parçadan ölçeklendi ve et kalınlığının yetmediği yerlerde uygulanmadı. Konsantrik parçalarda pah, hiçbir parçada da geçiş yuvarlatması yok. Gerçek parçalarda ikisi de bulunuyor; bunu üreticinin STEP dosyalarını inceleyerek doğruladım.</li>
+          <li>Basınç derecesi (ASME B31.3, ASTM A106 Grade B), koninin kendisinin türetilmiş bir gerilme analizi değil, B16.9 bağlantı parçalarının kod tarafından kabul edilmesi yoluyla elde edilen uç başına düz boru eşdeğeri bir değerdir. Sadece tek malzeme.</li>
+          <li>Hiçbir standart, çizim veya veri sayfası geçişin koni açısını kontrol edilen bir boyut olarak ele almıyor. Gerçek imal edilmiş parçalar, belgelenmiş bir tavan olmaksızın kabaca 3° ile 30'ların üstü arasında değişiyor; üretilen bir parça bu aralığın çok dışında yer aldığında incelenmek üzere işaretleniyor, uydurma bir sayıya karşı otomatik olarak reddedilmiyor.</li>
+          <li>Bu yazı yazılırken: bir boyutun ölçülü/toleranslı teknik resmi tamamlanmamış ve üreteç henüz gerçek bir tasarım üzerinde kullanılmamıştı. Her ikisi de devam ediyor, bitmiş değil.</li>
         </ul>
       </section>
 
       <section class="section contact" data-reveal>
         <div>
-          <p class="eyebrow">Edinin</p>
+          <p class="eyebrow">Dosyalar</p>
           <h2>Kod, kütüphane ve tam denetim izi.</h2>
-          <p>
-            128 STEP dosyası, kaynaklı girdileri ve her dosya için bir SHA256
-            değeri olan bir manifest, ve kütüphaneyi kendiniz yeniden
-            üretmek için gereken her şey.
-          </p>
+          <p>128 STEP dosyası, kaynak girdileriyle birlikte bir manifest ve dosya başına SHA256 ve kütüphaneyi kendiniz yeniden oluşturmak için gereken her şey.</p>
         </div>
         <div class="contact-actions">
           <a class="button primary" href="https://github.com/ahmethamzamulayim-png/pipe-reducer-generator" target="_blank" rel="noreferrer">Depoyu aç</a>
-          <a class="button secondary" href="/tr/#projects">Projelere dön</a>
+          <a class="button secondary" href="/tr/#projects">Projeler sayfasına geri dön</a>
         </div>
       </section>
     </main>

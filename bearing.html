@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -43,7 +43,7 @@
       }
 
       .fig h3 {
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         letter-spacing: -0.03em;
         margin: 0 0 14px;
       }
@@ -156,13 +156,12 @@
         </div>
 
         <div class="fig">
-          <h3>One bearing takes off, three stay flat</h3>
-          <img src="/bearing/test2_overview.png" alt="Test 2 overview: RMS and kurtosis of all four bearings; bearing 1 rises sharply near day 7 while the others stay flat" loading="lazy" width="1430" height="910" />
+          <h3>One bearing takes off first, and furthest</h3>
+          <img src="/bearing/test2_overview.png" alt="Test 2 overview: RMS and kurtosis of all four bearings; bearing 1 rises sharply near day 7 while the others rise far less" loading="lazy" width="1430" height="910" />
           <p>
             Test 2, all four bearings. Bearing 1 (outer race defect) leaves the
             healthy band around day 4 and accelerates to failure at day 6.8 —
-            exactly the bearing NASA's teardown found spalled. The other three
-            hum along at their baselines the whole week.
+            exactly the bearing NASA's teardown found spalled. The other three stay near their baselines at first, then cross the same alarm line between days 4.5 and 6.3. They reach at most 2.4 times their healthy level, against 5.8 times for bearing 1. The teardown reported no defect in them, so for these three the 6σ rule is a false alarm, possibly vibration carried over from bearing 1 on the shared shaft.
           </p>
         </div>
 
@@ -209,10 +208,10 @@
           <h2>Where the countdown stops — and what Part&nbsp;2 did about it.</h2>
         </div>
         <ul class="limits">
-          <li>The failure level is taken from the end of each test; a deployed system would need ISO standards or fleet history instead.</li>
+          <li>The healthy period is the first 15% of the <em>whole</em> test, and a test's length is only known once it ends. A deployed system would need a fixed starting period; in test 2, 15% is about the first day.</li> <li>The failure level is taken from the end of each test; a deployed system would need ISO standards or fleet history instead.</li>
           <li>No forecast is possible before damage starts — a healthy bearing's vibration contains nothing about its future. Identical bearings scatter 10×+ in lifetime; that's why catalogs quote statistical L10 ratings, never per-unit dates.</li>
           <li>Time-domain features only. The classic next step is envelope spectrum analysis, which identifies <em>which</em> defect (inner race / outer race / roller) from the impact repetition frequency. <strong>Part&nbsp;2 built it</strong> — the envelope band fires 21.7× at a documented outer-race failure.</li>
-          <li>Absolute-hours predictions don't transfer to other rigs — the open research problem (cross-domain prognostics) that a life-fraction formulation would be the first step toward. <strong>Part&nbsp;2 measured it</strong> across three rigs: hiding an entire rig cost no more than hiding one bearing.</li>
+          <li>Absolute-hours predictions don't transfer to other rigs — the open research problem (cross-domain prognostics) that a life-fraction formulation would be the first step toward. <strong>Part&nbsp;2 measured it</strong> across three rigs: it beat a constant guess clearly on one rig, but not on the other two.</li>
         </ul>
         <p class="limits-next">
           <a class="button secondary" href="/bearing-universal">Read Part 2 — does it transfer to an unseen rig? →</a>

@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -43,7 +43,7 @@
       }
 
       .fig h3 {
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         letter-spacing: -0.03em;
         margin: 0 0 14px;
       }
@@ -59,7 +59,7 @@
         padding: 8px 10px;
         border-bottom: 1px solid var(--line);
       }
-      .rtable th { color: var(--plum); font-family: "Space Grotesk", sans-serif; font-weight: 600; }
+      .rtable th { color: var(--plum); font-family: "Overpass", sans-serif; font-weight: 600; }
       .rtable td { color: var(--muted); }
       
     </style>
@@ -73,7 +73,7 @@
         "url": "https://ahmethmzamlym.engineer/bearing-universal",
         "image": "https://ahmethmzamlym.engineer/assets/img/og/bearing-universal.jpg",
         "datePublished": "2026-07-20",
-        "dateModified": "2026-07-31",
+        "dateModified": "2026-12-26",
         "author": {
           "@type": "Person",
           "name": "Ahmet Hamza Mülayim",
@@ -111,7 +111,7 @@
             question: does any of that survive meeting a machine it has never
             seen? It's the difference between knowing when your own car sounds
             sick and diagnosing a stranger's truck. Every rig colors vibration
-            differently and lifetimes span 100× — 37 minutes to 45 days — so
+            differently and lifetimes span about 1,700× — 37 minutes to 45 days — so
             this study pools three public run-to-failure datasets (NASA IMS
             roller bearings, XJTU-SY and FEMTO ball bearings, 36 lifetimes),
             converts remaining life into a fuel-gauge-style life fraction, and
@@ -123,10 +123,10 @@
 
         <div class="stat-grid">
           <div class="stat"><strong>36</strong><span>run-to-failure bearings, 3 rigs, roller + ball, lifetimes 37 min to 45 days</span></div>
-          <div class="stat"><strong>≈ 0</strong><span>generalization gap: median life-fraction error 0.188 (bearing unseen) vs 0.169 (whole rig unseen), matched preprocessing</span></div>
+          <div class="stat"><strong>0.169</strong><span>median life-fraction error on a rig it has never seen — but a constant guess scores 0.168, so overall the model adds nothing</span></div>
           <div class="stat"><strong>21.7×</strong><span>physics check passed: the BPFO envelope band lights up at a documented outer-race failure</span></div>
-          <div class="stat"><strong>−52%</strong><span>the hardest rig's late-stage error, once the cause was correctly diagnosed: 0.318 → 0.153</span></div>
-          <div class="stat"><strong>0.35</strong><span>worst single-bearing error — the number the median hides</span></div>
+          <div class="stat"><strong>15 / 15</strong><span>XJTU bearings where the model beats the constant guess near the end of life, with that whole rig unseen</span></div>
+          <div class="stat"><strong>0.43</strong><span>worst single-bearing error — the number the median hides</span></div>
         </div>
       </section>
 
@@ -145,7 +145,7 @@
               life (RUL) as a fraction of total life, 1 → 0. Every feature is
               also divided by that bearing's own healthy baseline, so 2.0 means
               "twice its healthy hum" on any machine. All three datasets land
-              in one shared table; a fourth rig later is a drop-in loader.
+              in one shared table.
             </p>
           </article>
           <article class="step">
@@ -188,21 +188,19 @@
       <section class="section" data-reveal>
         <div class="section-heading">
           <p class="eyebrow">Results</p>
-          <h2>The gap is small. The reasons are interesting.</h2>
+          <h2>The gap is small, but so is the gain over a constant guess.</h2>
           <p class="hero-text">
-            Six things this study establishes, stated plainly and up front. Each
-            one survived the corrections set out further down — where two
-            findings were revised, the revised number is the one quoted here.
+            What this study shows, and what it does not. A comparison missing from the first version — a guess that ignores the vibration entirely — was added in December 2026, and it changed how several of these results read.
           </p>
         </div>
 
         <ul class="limits">
-          <li><strong>A rig it has never seen costs almost nothing.</strong> Hiding an entire test rig — not merely one bearing — moves the median error from 0.188 to 0.169. Whatever the model learned about damage is not rig-specific bookkeeping.</li>
-          <li><strong>The roller-versus-ball wall does not exist.</strong> Models trained only on ball bearings staged roller bearings at 0.168 — middling, not worst. Bearing type was not the dividing line; recording quality was.</li>
-          <li><strong>The odd rig out was helping.</strong> Removing the roller data makes ball-bearing predictions <em>worse</em> (0.190 → 0.200). Pooling unlike hardware paid off, which is not the default outcome — the failure mode has a name, negative transfer, and it didn't happen.</li>
+          <li><strong>Overall, the model does not beat a constant guess.</strong> Hiding an entire rig moves the median error from 0.188 to 0.169, which looks like a model that transfers. But giving every snapshot the same fixed value, taken from the training bearings, scores 0.179 and 0.168. A small gap between two scores means little when neither is better than guessing.</li> <li><strong>On XJTU it does beat it, clearly.</strong> With that rig unseen, the error is 0.106 against 0.184, and near the end of life the model is better on all 15 bearings (0.054 against 0.176). On FEMTO it is worse than the guess; on IMS there are only four bearings and no clear winner.</li>
+          <li><strong>Whether bearing type matters is still open.</strong> Models trained only on ball bearings staged the roller bearings at 0.168 — not the worst of the three rigs, but a constant guess scores 0.116 there. Four roller bearings are too few to settle it.</li>
+          <li><strong>Pooling unlike rigs did no visible harm.</strong> Removing the roller data moves the ball-bearing error from 0.190 to 0.200, with 17 of 32 bearings getting worse — close to a coin toss. That rules out a large negative transfer, but it does not show that the extra rig helped.</li>
           <li><strong>The physics was verified before it was trusted.</strong> On a bearing documented to have died of an outer-race defect, the computed outer-race band rises 21.7× across the test while the inner-race and roller bands stay quiet. No envelope feature entered the model until that passed.</li>
           <li><strong>It isn't quietly cheating.</strong> The easiest way to look clever here is to recognise which rig a snapshot came from, and the obvious tell is wall-clock degradation speed, which differs 100× between rigs. Those features carry 0.3% of the model's attention.</li>
-          <li><strong>The hardest rig got twice as good once the cause was found.</strong> FEMTO's late-stage error fell 0.318 → 0.153 — and the fix was the opposite of the obvious one, which is the subject of the correction section.</li>
+          <li><strong>The hardest rig got twice as good once the cause was found.</strong> FEMTO's late-stage error fell 0.318 → 0.153 — and the fix was the opposite of the obvious one, which is the subject of the correction section. It is still behind the constant guess there (0.101).</li>
         </ul>
 
         <div class="fig">
@@ -222,27 +220,20 @@
           <h3>The headline: bearing unseen vs whole rig unseen</h3>
           <img src="/bearing-universal/fig3_lobo_vs_lodo.png" alt="Bar chart comparing LOBO and LODO median life-fraction error per dataset; FEMTO is hardest in both, IMS shows only a modest gap" loading="lazy" width="1040" height="650" />
           <p>
-            The headline: hiding the entire rig barely moves the median error
-            (0.188 → 0.169). Two surprises. The roller-vs-ball wall we expected
-            never showed up — models trained only on ball bearings handled the
-            roller rig fine (0.168). And the hardest dataset either way is
-            FEMTO, for a mundane reason: its snapshots last 0.1 seconds, so
-            every diagnosis is made from a finger-snap of audio. Recording
-            quality beat bearing-type physics as the dominant difficulty.
+            Hiding the entire rig barely moves the median error (0.188 → 0.169). The hardest dataset either way is FEMTO, whose snapshots last only 0.1 seconds. The last two columns are the check the first version lacked: the same errors for a constant guess, the median remaining life of the training bearings, given to every snapshot.
           </p>
           <div class="rtable-scroll" style="overflow-x:auto">
           <table class="rtable">
-            <thead><tr><th>Protocol</th><th>Median error</th><th>Late-stage (Q4)</th><th>Worst bearing</th></tr></thead>
+            <thead><tr><th>Protocol</th><th>Median error</th><th>Late-stage (Q4)</th><th>Worst bearing</th><th>Constant guess: median</th><th>Constant guess: Q4</th></tr></thead>
             <tbody>
-              <tr><td>LOBO — bearing unseen</td><td>0.188</td><td>0.121</td><td>0.347</td></tr>
-              <tr><td>LODO — IMS (roller) held out</td><td>0.168</td><td>0.160</td><td>0.212</td></tr>
-              <tr><td>LODO — XJTU held out</td><td>0.106</td><td>0.054</td><td>0.370</td></tr>
-              <tr><td>LODO — FEMTO held out</td><td>0.249</td><td>0.318</td><td>0.434</td></tr>
+              <tr><td>LOBO — bearing unseen</td><td>0.188</td><td>0.121</td><td>0.347</td><td>0.179</td><td>0.158</td></tr>
+              <tr><td>LODO — IMS (roller) held out</td><td>0.168</td><td>0.160</td><td>0.212</td><td>0.116</td><td>0.174</td></tr>
+              <tr><td>LODO — XJTU held out</td><td>0.106</td><td>0.054</td><td>0.370</td><td>0.184</td><td>0.176</td></tr>
+              <tr><td>LODO — FEMTO held out</td><td>0.249</td><td>0.318</td><td>0.434</td><td>0.154</td><td>0.101</td></tr>
             </tbody>
           </table>
           </div>
-          <p>
-            Both rows here share the same preprocessing on purpose. Comparing a
+          <p>Counted bearing by bearing, the model beats the guess on 17 of 36 with only the bearing unseen, and on 19 of 36 with the whole rig unseen. The gain is concentrated in XJTU (12 of 15); FEMTO goes the other way (5 of 17). So the result is not "one model for every rig" but "one rig where the vibration carries enough information, and two where this model does not use it".</p> <p> Both protocols here share the same preprocessing on purpose. Comparing a
             model that got a helping hand against one that didn't would measure
             the helping hand, not generalization — so the gap is quoted on
             like-for-like terms. That hand exists, and it improves the FEMTO row
@@ -311,9 +302,7 @@
             Those rate features carry 0.3% of total importance: the forest
             leans on smoothed RMS (27%), smoothed kurtosis, and a broad spread
             of geometry-derived envelope bands. Damage signals, not dataset
-            IDs. Two ablations complete the audit: removing the roller-bearing
-            data <em>hurts</em> ball-bearing predictions (0.190 → 0.200 — the
-            odd rig out was helping), and excluding cage-failure bearings
+            IDs. Two ablations complete the audit: removing the roller-bearing data moves ball-bearing error only slightly (0.190 → 0.200), and excluding cage-failure bearings
             changes nothing (0.188 against a 0.190 baseline).
           </p>
         </div>
@@ -376,23 +365,20 @@
         </div>
 
         <div class="fig">
-          <h3>The dimension we had taken on trust — checked, and harmless</h3>
+          <h3>The dimension we had taken on trust — checked, with little effect</h3>
           <p>
             The fault rhythms this study listens for are computed from the
             bearing's internal dimensions, so a wrong dimension means listening
             at the wrong frequency. FEMTO's NSK 6804 figure had come from
-            secondary literature rather than the manufacturer. Pulling the
-            actual datasheet settled it: 13 balls and a 3.5 mm ball diameter
-            were right, but the ball centres sit on a 26.0 mm circle, not the
-            25.6 mm that had been assumed.
+            secondary literature rather than the manufacturer. The manufacturer's datasheet confirmed 13 balls and a 3.5 mm ball diameter. It does not state the circle the ball centres sit on, so that is now calculated as the mean of the bore and outside diameter, (20 + 32) / 2 = 26.0 mm, in place of the 25.6 mm taken from the literature.
           </p>
           <div class="rtable-scroll" style="overflow-x:auto">
           <table class="rtable">
-            <thead><tr><th>Quantity</th><th>Published</th><th>Datasheet</th><th>Consequence</th></tr></thead>
+            <thead><tr><th>Quantity</th><th>Published</th><th>Now</th><th>Consequence</th></tr></thead>
             <tbody>
-              <tr><td>Ball circle diameter</td><td>25.6 mm</td><td>26.0 mm</td><td>assumption → verified</td></tr>
+              <tr><td>Ball circle diameter</td><td>25.6 mm</td><td>26.0 mm</td><td>calculated from the datasheet dimensions</td></tr>
               <tr><td>Ball-spin frequency</td><td>1.6% low</td><td>corrected</td><td>6 of 27 bands shift one step</td></tr>
-              <tr><td>Every result on this page</td><td>—</td><td>—</td><td>unchanged</td></tr>
+              <tr><td>Median error (bearing / rig unseen)</td><td>0.186 / 0.173</td><td>0.188 / 0.169</td><td>shift of at most 0.004</td></tr>
             </tbody>
           </table>
           </div>
@@ -524,8 +510,7 @@
             still a chosen convention</strong>, FEMTO's failure modes are still
             undocumented, and 36 lifetimes is still a small number. The honest
             summary is that one large error was cut by about half, one caveat
-            was retired, one explanation was wrong, and everything else on this
-            page stands as it was.
+            was retired, one explanation was wrong — and even after the fix, FEMTO stays behind a constant guess.
           </p>
         </div>
       </section>
@@ -536,8 +521,8 @@
           <h2>Read these before quoting the numbers.</h2>
         </div>
         <ul class="limits">
-          <li>"Failure time" is a chosen convention, not a fact of nature: IMS ends when the rig stopped itself; XJTU and FEMTO end at the first 20&nbsp;g peak (XJTU's own criterion, extended to FEMTO — whose failure definition the literature genuinely argues about). Every label is conditional on that choice.</li>
-          <li>A life <em>fraction</em> is only knowable after the death. Translating errors into hours uses the true total life — hindsight no live system has. The hour figures are for intuition, not a promise.</li>
+          <li>"Failure time" is a chosen convention, not a fact of nature: IMS ends when the rig stopped itself; XJTU and FEMTO end at the first 20&nbsp;g peak. That is FEMTO's stopping limit, applied to XJTU as well; XJTU's own tests stopped at ten times the normal amplitude. Every label is conditional on that choice.</li>
+          <li>The healthy baseline is the first 15% of each bearing's <em>total</em> life, which is only known afterwards. A live system would need a fixed starting period instead.</li> <li>A life <em>fraction</em> is only knowable after the death. Translating errors into hours uses the true total life — hindsight no live system has. The hour figures are for intuition, not a promise.</li>
           <li>The 6σ alarm is the gatekeeper: where it fires early (XJTU bearings drift while warming up), near-healthy data sneaks into training; where it fires at 95% of life, the model gets a tiny, easy exam. The detector, not the forest, defines the model's jurisdiction.</li>
           <li><strong>Frequency resolution is the one thing no software fixes.</strong> FEMTO's 0.1&nbsp;s finger-snap snapshots resolve frequency only to the nearest 10&nbsp;Hz, against fault rhythms of 100–170&nbsp;Hz. In practice its fault bands come out 14–33% wide and 3–5 of 8 neighbouring bands physically overlap — so several "different" features are reading the same slice of spectrum. IMS's one-second snapshots give 2% bands with no overlap at all. Averaging cures noise; nothing recovers detail that was never recorded. (The NSK&nbsp;6804 geometry caveat that used to sit here has been retired — see the correction above.)</li>
           <li>36 lifetimes is small. That's why there is deliberately no deep learning here (it would memorize rigs, not physics — a scoping decision, not a gap), and why medians, IQRs and worst cases are reported instead of single averages.</li>
@@ -547,35 +532,8 @@
 
       <section class="section contact" data-reveal>
         <div>
-          <p class="eyebrow">What's next</p>
-          <h2>Dataset #4 will be my own rig.</h2>
-          <p>
-            The pipeline was built so a new dataset is a drop-in loader. The
-            plan: a desktop rig around an SKF 6204 bearing, run to natural
-            failure under accelerated load. <strong>Seeded defects were
-            dropped</strong> — a filed or spark-eroded notch is a manufactured
-            shape, while a real spall grows out of fatigue cracking below the
-            surface, so a seeded bearing is already damaged on its first
-            revolution. That leaves it with no healthy baseline to depart from,
-            and this entire pipeline is built on measuring departure from a
-            bearing's own healthy state. Seeded defects can still prove the
-            <em>diagnosis</em> half (does the outer-race drumbeat appear where
-            geometry says it should?), but remaining-life data only comes from
-            watching a healthy bearing actually die.
-          </p>
-          <p>
-            The recording spec follows directly from what the FEMTO review
-            found: <strong>snapshots of 1–2 seconds at 20 kHz or above</strong>
-            — not to reduce noise, which turned out to be fixable in software,
-            but for frequency resolution, which is not. A fixed-duration
-            healthy baseline gets recorded and marked at the start of every
-            run, and the stop criterion is written down before the rig is
-            switched on, so this becomes the one dataset of the four whose
-            failure time is a measurement rather than a judgment call. Three or
-            four natural failures are enough to test the claim that matters:
-            does a model trained on three other rigs stage a bearing on a rig
-            it has never seen?
-          </p>
+          <p class="eyebrow">Part 1</p>
+          <h2>Where the study started: one rig, 12 bearings.</h2>
         </div>
         <div class="contact-actions">
           <a class="button primary" href="/bearing">Read Part 1: the IMS study</a>

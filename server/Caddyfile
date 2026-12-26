@@ -1,0 +1,61 @@
+# Web server config. setup.sh installs it as /etc/caddy/Caddyfile.
+# It answers URLs the same way GitHub Pages does, so no link on the site changes.
+# Which address it answers on lives in address.caddy, written by set-address.sh.
+
+(portfolio) {
+	root * {$SITE_ROOT:/var/www/portfolio/current}
+
+	# /bearing is both a page (bearing.html) and a folder (bearing/).
+	# The .html file has to be tried first, or the page turns into a 404.
+	try_files {path}.html {path}
+	file_server
+
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+
+	# Set by hand because Linux systems differ on these types.
+	# world-50m.bin.gz must arrive still gzipped: the page unpacks it itself.
+	@glb path *.glb
+	header @glb Content-Type model/gltf-binary
+	@geojson path *.geojson
+	header @geojson Content-Type application/geo+json
+	@webp path *.webp
+	header @webp Content-Type image/webp
+
+	encode {
+		match {
+			header Content-Type text/*
+			header Content-Type application/json*
+			header Content-Type application/geo+json*
+			header Content-Type application/javascript*
+			header Content-Type application/xml*
+			header Content-Type image/svg+xml*
+			header Content-Type model/gltf-binary*
+		}
+	}
+
+	# File names never change between versions, so nothing is cached for long.
+	@media path *.webp *.jpg *.jpeg *.png *.glb *.gz *.mp3 *.mid *.pdf
+	@other not path *.webp *.jpg *.jpeg *.png *.glb *.gz *.mp3 *.mid *.pdf
+	header @media Cache-Control "public, max-age=86400"
+	header @other Cache-Control "public, max-age=600"
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	log {
+		output file {$LOG_FILE:/var/log/caddy/access.log} {
+			roll_size 10MiB
+			roll_interval 24h
+			roll_keep 14
+			roll_keep_for 336h
+		}
+	}
+}
+
+import address.caddy

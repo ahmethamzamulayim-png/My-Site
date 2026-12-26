@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -73,7 +73,7 @@
       <section class="section" data-reveal>
         <div class="mt-hero">
           <div class="section-heading">
-            <p class="eyebrow">WhereisMyRide · phone sensors · Oct – Nov 2026</p>
+            <p class="eyebrow">WhereisMyRide · phone sensors · 2026</p>
             <h1>I turned my phone into a lab instrument for Istanbul's metro.</h1>
             <p class="hero-text">
               WhereisMyRide started as an app to answer "where is my train right
@@ -126,7 +126,7 @@
           <p class="mt-note">One run, stretch <span data-k="sample.stretch">S5 → S6</span>. Android's ready-made "linear acceleration" is a sensor fusion that slowly mistakes a long, steady push for the phone tilting — integrated, it puts the train <span data-k="sample.dist_linear_m">6</span> m from where it started (<span data-k="derived.lin_pct" data-d="1">0.3</span>% of the distance). The raw accelerometer, pinned as above, is the blue line.</p>
         </div>
         <div class="wm-check">
-          <p><b>Limit.</b> The pin fixes the start, end and area under the curve, not its shape. The line's top speed is <span data-k="speed_limit_kmh">80</span> <span data-unit="kmh">km/h</span>, yet <span data-k="stretches_over_limit">2</span> stretches peak above it (up to <span data-k="max_peak_kmh" data-d="1">88.9</span>) — a shape error of about 10%, right inside the ±5–10% predicted before the first ride.</p>
+          <p><b>Limit.</b> The pin fixes the start, end and area under the curve, not its shape. The line's top speed is <span data-k="speed_limit_kmh">80</span> <span data-unit="kmh">km/h</span>, yet <span data-k="stretches_over_limit">2</span> stretches peak above it (up to <span data-k="max_peak_kmh" data-d="1">88.9</span>) — a shape error of about 11%, just outside the ±5–10% predicted before the first ride.</p>
         </div>
       </section>
 
@@ -152,7 +152,7 @@
         <div class="section-heading">
           <p class="eyebrow">Chapter 3 · barometer</p>
           <h2>Bernoulli in a tunnel.</h2>
-          <p class="hero-text">Why read the barometer only at platforms? Because while the train moves, the pressure in the car swings by more than any hill. The swing isn't noise — it follows the train's speed.</p>
+          <p class="hero-text">Why read the barometer only at platforms? Because while the train moves, the pressure in the car can change by as much as about 20 m of height would. The swing isn't noise — it follows the train's speed.</p>
         </div>
         <div class="wm-math">
           <p>Air rushing past a moving train has dynamic pressure \(q\). By Bernoulli, faster air means lower static pressure, so the car's pressure should dip in proportion to \(q\):</p>
@@ -164,7 +164,7 @@
           <p class="mt-note">Same run as above. Correlation on this run: <span data-k="sample.r_q" data-d="2">−0.71</span>.</p>
         </div>
         <div class="wm-check">
-          <p><b>Check.</b> Any run starts and ends at rest with a hump between, so anything hump-shaped would correlate. Across <span data-k="n_runs">12</span> clean runs, the dip follows \(q\) with a median correlation of <span data-k="pressure.r_q.median" data-d="2">−0.63</span>, against <span data-k="pressure.r_hump.median" data-d="2">−0.32</span> for a plain hump; with the hump shape taken out, \(q\) still gives <span data-k="pressure.r_q_partial.median" data-d="2">−0.74</span>. It is the speed.</p>
+          <p><b>Check.</b> Any run starts and ends at rest with a hump between, so anything hump-shaped would correlate. Across all the clean runs, the dip follows \(q\) with a median correlation of <span data-k="pressure.r_q.median" data-d="2">−0.63</span>, against <span data-k="pressure.r_hump.median" data-d="2">−0.32</span> for a plain hump; with the hump shape taken out, \(q\) still gives <span data-k="pressure.r_q_partial.median" data-d="2">−0.74</span>. It is the speed.</p>
           <p><b>Limit.</b> \(C\) changes from run to run (range <span data-k="pressure.r_q.min" data-d="2">−0.92</span> to <span data-k="pressure.r_q.max" data-d="2">−0.16</span> in correlation): pressure waves from the train entering and leaving tunnels, other trains, and open ventilation shafts all add their own swings.</p>
         </div>
       </section>
@@ -188,7 +188,7 @@
           <p class="mt-note">Same run. When the train brakes, the field turns negative: the current reverses, so the motors are working as generators. Whether that energy goes back into the line or into on-board resistors, a compass can't tell.</p>
         </div>
         <div class="wm-check">
-          <p><b>Check.</b> If \(B \propto a\,v\), the field should follow power better than acceleration alone. Across <span data-k="n_runs">12</span> runs: median correlation <span data-k="magnet.r_av.median" data-d="2">0.85</span> with \(a\,v\) against <span data-k="magnet.r_a.median" data-d="2">0.75</span> with \(a\), and power wins on <span data-k="magnet.av_better">10</span> of <span data-k="n_runs">12</span>.</p>
+          <p><b>Check.</b> If \(B \propto a\,v\), the field should follow power better than acceleration alone. Across all the clean runs: median correlation <span data-k="magnet.r_av.median" data-d="2">0.85</span> with \(a\,v\) against <span data-k="magnet.r_a.median" data-d="2">0.75</span> with \(a\), and power wins on most of them.</p>
           <p><b>Limit.</b> The current estimate is an order of magnitude: \(r\) is guessed, and the cables are not one straight wire. \(F \approx m\,a\) also ignores slope and rolling resistance.</p>
         </div>
       </section>
@@ -271,8 +271,8 @@
             <table class="mt-table wm-graded">
               <thead><tr><th>Sensor</th><th>Predicted</th><th>Measured</th><th>Grade</th></tr></thead>
               <tbody>
-                <tr><td>Accelerometer</td><td>Speed within ±5–10%, probably biased low by Android's sensor fusion</td><td>Fusion absorbed nearly the whole push (<span data-k="sample.dist_linear_m">6</span> m of <span data-k="sample.track_m">1,937</span>); raw + pinned works, peaks ~10% high</td><td><span class="g g-yes">right, and worse</span></td></tr>
-                <tr><td>Gyroscope</td><td>Curves yes, map accuracy no: 1–4.5° drift, 10–60 m sideways per stretch</td><td>Turns within about 1° on 6 of 8 stretches once the bias is read at rest; 30–130 m off the map at worst</td><td><span class="g g-yes">right</span></td></tr>
+                <tr><td>Accelerometer</td><td>Speed within ±5–10%, probably biased low by Android's sensor fusion</td><td>Fusion absorbed nearly the whole push (<span data-k="sample.dist_linear_m">6</span> m of <span data-k="sample.track_m">1,937</span>); raw + pinned works, peaks ~11% high</td><td><span class="g g-part">just outside</span></td></tr>
+                <tr><td>Gyroscope</td><td>Curves yes, map accuracy no: 1–4.5° drift, 10–60 m sideways per stretch</td><td>Turns within about 1° on 6 of 8 stretches once the bias is read at rest, 5.6° and 8.4° off on the other two; 30–130 m off the map at worst</td><td><span class="g g-part">partly right</span></td></tr>
                 <tr><td>Barometer, standing</td><td>Station height differences to about 0.5 m</td><td>Repeat within <span data-k="derived.repeat" data-d="1">0.6</span> m on separate rides</td><td><span class="g g-yes">right</span></td></tr>
                 <tr><td>Barometer, moving</td><td>Measures tunnel aerodynamics, not slope (\(q \approx 240\) Pa at 20 m/s)</td><td>The dip follows \(\tfrac{1}{2}\rho v^2\) — median correlation <span data-k="pressure.r_q.median" data-d="2">−0.63</span></td><td><span class="g g-yes">right</span></td></tr>
                 <tr><td>Magnetometer</td><td>Traction current visible, 100× above noise</td><td>Up to <span data-k="magnet.push_uT.max">217</span> µT against ~0.2 µT noise; follows power</td><td><span class="g g-yes">right</span></td></tr>

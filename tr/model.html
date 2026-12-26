@@ -3,27 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Rötar Tahmin Modeli | Ahmet Hamza Mülayim</title>
-    <meta name="description" content="İstanbul Havalimanı için rötar tahmin modeli — kendi topladığım 63.481 uçuşluk veri seti üzerinde, referans tabloya karşı dürüstçe ölçülmüş." />
+    <title>Gecikme Tahmin Modeli | Ahmet Hamza Mülayim</title>
+    <meta name="description" content="İstanbul Havalimanı için, kendi 63.481 uçuşluk veri setim üzerinde eğitilmiş ve dürüstçe bir arama tablosu temel ölçütüne karşı ölçülmüş bir gecikme tahmin modeli." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e81932'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E" />
     <link rel="canonical" href="https://ahmethmzamlym.engineer/tr/model" />
     <link rel="alternate" hreflang="en" href="https://ahmethmzamlym.engineer/model" />
     <link rel="alternate" hreflang="tr" href="https://ahmethmzamlym.engineer/tr/model" />
     <link rel="alternate" hreflang="x-default" href="https://ahmethmzamlym.engineer/model" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Rötar Tahmin Modeli | Ahmet Hamza Mülayim" />
-    <meta property="og:description" content="İstanbul Havalimanı için rötar tahmin modeli — kendi topladığım 63.481 uçuşluk veri seti üzerinde, referans tabloya karşı dürüstçe ölçülmüş." />
+    <meta property="og:title" content="Gecikme Tahmin Modeli | Ahmet Hamza Mülayim" />
+    <meta property="og:description" content="İstanbul Havalimanı için, kendi 63.481 uçuşluk veri setim üzerinde eğitilmiş ve dürüstçe bir arama tablosu temel ölçütüne karşı ölçülmüş bir gecikme tahmin modeli." />
     <meta property="og:url" content="https://ahmethmzamlym.engineer/tr/model" />
     <meta property="og:image" content="https://ahmethmzamlym.engineer/assets/img/og/model.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Rötar Tahmin Modeli | Ahmet Hamza Mülayim" />
+    <meta property="og:image:alt" content="Gecikme Tahmin Modeli | Ahmet Hamza Mülayim" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://ahmethmzamlym.engineer/assets/img/og/model.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -43,7 +43,7 @@
       }
 
       .fig h3 {
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         letter-spacing: -0.03em;
         margin: 0 0 6px;
       }
@@ -82,7 +82,7 @@
         margin-top: 22px;
       }
       .case h4 {
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         letter-spacing: -0.02em;
         margin: 0 0 8px;
         font-size: 1.02rem;
@@ -124,7 +124,7 @@
         </span>
       </a>
       <nav class="site-nav">
-        <a href="/tr/phase2">← Aşama 2</a>
+        <a href="/tr/phase2">← 2. Aşama</a>
         <a href="/tr/board">Arşivlenmiş pano →</a>
         <a class="lang-toggle" href="/model">EN</a>
       </nav>
@@ -132,66 +132,38 @@
 
     <main id="main">
       <section class="section" data-reveal>
-        <div class="archive-banner"><b>Arşiv</b><span>Kasım 2026'da kapatılan IST rötar projesinin parçası. Aşağıdaki model ve sonuçları Mayıs – Ağustos 2026 verisiyle kuruldu ve hâlâ geçerli. <a href="/tr/ist-shutdown">Neden kapattım →</a></span></div>
+        <div class="archive-banner"><b>Arşiv</b><span>Kasım 2026'da kapatılan IST gecikme projesinin bir parçası. Aşağıdaki model ve sonuçlar Mayıs-Ağustos 2026 verilerine dayanarak oluşturuldu ve hâlâ geçerli. <a href="/tr/ist-shutdown">Neden kapattım →</a></span></div>
         <div class="section-heading">
-          <p class="eyebrow">Ana görev · rötar tahmin modeli · Ağustos 2026</p>
-          <h1>Bir uçuşun geç kalkacağını, kalkışa saatler kala bilmek.</h1>
-          <p class="hero-text">
-            ABD havalimanlarının aksine İstanbul Havalimanı geçmiş rötar verisini
-            yayımlamıyor. Bu yüzden veri setini kendim topladım: Mayıs – Ekim
-            2026 arasında, uçuş tarifesi + ADS-B hareketleri + METAR. Bu sayfa o
-            veri üzerine kurulan modeli anlatıyor — nasıl kurulduğunu, neden bu
-            şekilde kurulduğunu ve nerede durduğunu.
-          </p>
+          <p class="eyebrow">Ana görev · gecikme tahmin modeli · Ağustos 2026</p>
+          <h1>Bir uçuşun geç kalkacağını saatler öncesinden bilmek.</h1>
+          <p class="hero-text">ABD havalimanlarının aksine, İstanbul Havalimanı tarihsel gecikme verisi yayınlamıyor. Bu yüzden veri setini kendim topladım; Mayıs'tan Ekim 2026'ya kadar olan dönemdeki uçuş programları, ADS-B hareketleri ve METAR'lar. Bu sayfa, bunun üzerine inşa edilen modelle ilgili: nasıl inşa edildi, neden bu şekilde inşa edildi ve sınırının nerede olduğu.</p>
         </div>
         <div class="stat-grid">
-          <div class="stat"><strong>0,742</strong><span>AUC — kendi referans tablomun 0,711'ine karşı</span></div>
-          <div class="stat"><strong>3,44 kat</strong><span>en riskli %10'da, günün geneline göre rötar oranı</span></div>
-          <div class="stat"><strong>63.481</strong><span>uçuş, 92 gün — hepsi kendi topladığım</span></div>
-          <div class="stat"><strong>%56,6</strong><span>60 dakikadan kısa aktarmalarda gerçek rötar oranı; referans tablo %20,7 diyor</span></div>
+          <div class="stat"><strong>0,742</strong><span>AUC — kendi arama tablomun 0,711'ine karşı</span></div>
+          <div class="stat"><strong>3,43 kat</strong><span>En riskli %10'luk kesimde, günün kendi gecikme oranına karşı</span></div>
+          <div class="stat"><strong>63.481</strong><span>uçuş, 92 gün boyunca — hepsini kendim topladım</span></div>
+          <div class="stat"><strong>%56,6</strong><span>yerde 60 dakikadan az kalan uçaklarda gerçek gecikme oranı; arama tablosu %20,7 diyor</span></div>
         </div>
       </section>
 
       <section class="section" data-reveal>
         <div class="section-heading">
           <p class="eyebrow">Neden</p>
-          <h2>Model, yenilmesi gereken bir rakiple başlar.</h2>
-          <p class="hero-text">
-            "Makine öğrenmesi kullandım" bir sonuç değildir. Bir uçuşun geçmişte
-            ne sıklıkla geciktiğine bakan basit bir tablo zaten şaşırtıcı derecede
-            iyidir — ve çoğu proje modelini hiçbir zaman ona karşı ölçmez. Bu
-            yüzden önce o tabloyu kurdum, sonra modelin onu geçmesini istedim.
-            Geçmeseydi, yayımlanacak bulgu bu olurdu.
-          </p>
+          <h2>Bir modelin değeri, basit bir yöntemle karşılaştırılınca anlaşılır.</h2>
+          <p class="hero-text">"Makine öğrenimi kullandım" bir sonuç değil. Bir uçuşun geçmişte ne sıklıkla geciktiğine dair basit bir tablo bile şaşırtıcı derecede iyi — ve çoğu proje modelini bununla ölçmüyor bile. Bu yüzden önce o tabloyu yaptım, sonra modelin onu geçmesini istedim. Eğer geçememiş olsaydı, yayınlanmaya değer olan bulgu bu olurdu.</p>
         </div>
         <div class="step-grid">
           <div class="step">
-            <h3><small>Adım 1 · Referans</small>Kademeli arama tablosu</h3>
-            <p>
-              Havalimanı ortalamasından başlayıp varış noktası → havayolu+varış →
-              +saat → uçuş numarası şeklinde daralan bir merdiven. Her kademe kendi
-              üstüne doğru büzülüyor, böylece üç kez uçulmuş bir rota %0 ya da %100
-              demek yerine makul bir sayı veriyor. Yenilecek çıta bu: 0,711 AUC.
-            </p>
+            <h3><small>Adım 1 · Çıta</small>Kademeli arama tablosu</h3>
+            <p>Havalimanı ortalamasıyla başlar ve daralır: varış noktası → havayolu+varış noktası → +saat → uçuş numarası. Her basamak bir üsttekine doğru çekilir, böylece üç kez uçulan bir rota %0 veya %100 yerine makul bir şey bildirir. İşte geçilmesi gereken çıta: 0,711 AUC.</p>
           </div>
           <div class="step">
-            <h3><small>Adım 2 · Hibrit</small>Tablonun cevabı bir öznitelik</h3>
-            <p>
-              Gradyan artırmalı ağaç (HistGradientBoosting), tablonun tahminini tek
-              bir öznitelik olarak alıyor ve ne zaman ona katılmayacağını öğreniyor.
-              Kritik tuzak: tablo eğitim satırlarının cevabını zaten görmüştür.
-              Bu yüzden eğitim satırları kat-dışı puanlanıyor — günlere göre beş
-              gruba bölünüp her grup diğer dördüyle kurulan bir tabloyla ölçülüyor.
-            </p>
+            <h3><small>Adım 2 · Hibrit</small>Tablonun cevabı bir öznitelik olarak</h3>
+            <p>Gradient-boosted tree (HistGradientBoosting) tablonun tahminini tek bir öznitelik olarak alır ve bununla ne zaman çelişeceğini öğrenir. Bu yöntemin önlediği tuzak: Tablo eğitim satırlarının cevaplarını zaten görmüş durumda. Bu yüzden eğitim satırları kat dışı (out-of-fold) puanlanır — beş günlük gruba bölünür ve her biri diğer dördü üzerinde eğitilmiş bir tablo tarafından puanlanır.</p>
           </div>
           <div class="step">
-            <h3><small>Adım 3 · Uçağın önceki bacağı</small>Asıl fark burada</h3>
-            <p>
-              Her uçağı gövde numarasıyla (icao24) izleyip iki şey hesaplıyorum:
-              uçağın yerde ne kadar kaldığı (aktarma süresi) ve geldiği uçuşun ne
-              kadar geciktiği. Avrupa'daki rötar dakikalarının %46'sı bu zincirden
-              geliyor. Sadece tarifeye bakan bir model bunu yapısal olarak göremez.
-            </p>
+            <h3><small>Adım 3 · Önceki uçuş</small>Asıl farkı yaratan etken</h3>
+            <p>Her uçak, iki şeyi hesaplamak için gövdesine ait onaltılık (icao24) kodla izleniyor: uçağın yerde ne kadar kaldığı ve onu getiren uçuşun ne kadar geciktiği. Avrupa'daki gecikme dakikalarının %46'sı bu zincirden kaynaklanıyor. Sadece tarifeye dayalı bir model bunu yapısal olarak görmüyor.</p>
           </div>
         </div>
       </section>
@@ -199,17 +171,12 @@
       <section class="section" data-reveal>
         <div class="section-heading">
           <p class="eyebrow">Dürüst ölçüm</p>
-          <h2>Mayıs–Haziran'da eğit, Temmuz'da körlemesine test et.</h2>
-          <p class="hero-text">
-            Bölme rastgele değil, tarihe göre. Rastgele bölme aynı günün iki
-            uçuşunu eğitim ve teste dağıtır; o günün havası ve tıkanıklığı
-            birinden diğerine sızar ve sonuç olduğundan iyi görünür. Aşağıdaki
-            sayıların hepsi, modelin hiç görmediği 22.675 uçuşluk Temmuz'dan.
-          </p>
+          <h2>Mayıs-Haziran aylarında eğitim, Temmuz ayında kör test.</h2>
+          <p class="hero-text">Bölünme rastgele değil, tarihe göre yapıldı. Rastgele bir bölünme, aynı güne ait iki uçuşu eğitim ve test arasında dağıtır; o günün hava durumu ve yoğunluğu birinden diğerine sızar ve sonuç olduğundan daha iyi görünür. Aşağıdaki her sayı, modelin hiç görmediği 22.675 Temmuz uçuşundan alınmıştır.</p>
         </div>
 
         <div class="fig">
-          <h3>Her öznitelik neyi ekledi</h3>
+          <h3>Özniteliklerin katkısı</h3>
           <div class="tbl-wrap">
             <table class="tbl">
               <thead>
@@ -223,142 +190,73 @@
               <tbody>
                 <tr><td>Arama tablosu (çıta)</td><td>0,711</td><td>0,1060</td><td>2,98</td></tr>
                 <tr><td>Hibrit ağaç</td><td>0,716</td><td>0,1054</td><td>3,03</td></tr>
-                <tr><td>+ aktarma süresi</td><td>0,739</td><td>0,1003</td><td>3,44</td></tr>
-                <tr class="best"><td>+ gelen uçuşun rötarı</td><td>0,742</td><td>0,0996</td><td>3,43</td></tr>
+                <tr><td>+ yerde kalış süresi</td><td>0,739</td><td>0,1003</td><td>3,44</td></tr>
+                <tr class="best"><td>+ gelen uçuşun gecikmesi</td><td>0,742</td><td>0,0996</td><td>3,43</td></tr>
               </tbody>
             </table>
           </div>
-          <p>
-            Ağacın tek başına kazancı küçük: 0,711 → 0,716. Asıl sıçrama uçağın
-            önceki bacağını eklediğinde geliyor. Yani kazanç "makine öğrenmesi"nden
-            değil, doğru mekanizmayı ölçmekten çıkıyor.
-          </p>
+          <p>Ağacın kendisi pek bir şey kazanmıyor: 0,711 → 0,716. Gerçek sıçrama uçağın önceki uçuşundan geliyor. Kazanç "makine öğrenimi"nden değil, doğru mekanizmanın ölçülmesinden geliyor.</p>
         </div>
 
         <div class="fig">
-          <h3>Modelin gerçekten ne gördüğü</h3>
+          <h3>Yerde kalış süresinin etkisi</h3>
           <div class="tbl-wrap">
             <table class="tbl">
               <thead>
                 <tr>
-                  <th>Aktarma süresi</th>
-                  <th>Uçuş</th>
-                  <th>Gerçek rötar</th>
-                  <th>Tablo diyor</th>
-                  <th>Model diyor</th>
+                  <th>Yerde kalış</th>
+                  <th>Uçuşlar</th>
+                  <th>Gerçekten geciken</th>
+                  <th>Tabloya göre</th>
+                  <th>Model diyor ki</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>60 dk'dan kısa</td><td>579</td><td class="bad">%56,6</td><td>%20,7</td><td class="hi">%48,8</td></tr>
-                <tr><td>60–90 dk</td><td>1.557</td><td>%14,5</td><td>%12,3</td><td>%11,9</td></tr>
-                <tr><td>90 dk ve üzeri</td><td>6.841</td><td>%9,7</td><td>%8,3</td><td>%6,9</td></tr>
+                <tr><td>60 dakikadan az</td><td>579</td><td class="bad">%56,6</td><td>%20,7</td><td class="hi">%48,8</td></tr>
+                <tr><td>60–90 dakika</td><td>1.557</td><td>%14,5</td><td>%12,3</td><td>%11,9</td></tr>
+                <tr><td>90 dakika ve üzeri</td><td>6.841</td><td>%9,7</td><td>%8,3</td><td>%6,9</td></tr>
               </tbody>
             </table>
           </div>
-          <p>
-            Tek tablo bütün hikâyeyi anlatıyor. Uçağın yerde 60 dakikadan az
-            kaldığı uçuşların %56,6'sı gerçekten geç kalkıyor — arama tablosu ise
-            %20,7 diyor, çünkü o uçuşun geçmişine bakıyor, o günkü uçağına değil.
-            Model %48,8'e çıkıyor. Hâlâ eksik tahmin ediyor, ama doğru yöne
-            bakıyor.
-          </p>
+          <p>Tek bir tablo bütün hikayeyi anlatıyor. Uçağı yerde 60 dakikadan az kalan uçuşların %56,6'sı gerçekten de geç kalkıyor — arama tablosu %20,7 diyor, çünkü o günkü uçağa değil, o uçuşun geçmişine bakıyor. Model %48,8'e ulaşıyor. Yine de düşük tahmin ediyor, ama doğru yönde.</p>
         </div>
 
         <div class="fig">
           <h3>İki gerçek uçuş</h3>
           <div class="case">
             <h4>TK1045 → Bükreş · 25 Temmuz, 18:00</h4>
-            <p>
-              Arama tablosu bu uçuşu güvenli buldu: <strong>%5,3</strong>. Bu uçuş
-              numarası geçmişte neredeyse hiç gecikmemişti. Ama o gün uçağı
-              Bükreş'e götürecek gövde, İstanbul'a <strong>57 dakika geç</strong>
-              inmişti ve tarifede yerde sadece <strong>24 dakikası</strong> vardı.
-            </p>
-            <p class="verdict">
-              Model <strong>%84,6</strong> dedi. Uçuş <strong>56 dakika</strong>
-              rötarla kalktı.
-            </p>
+            <p>Arama tablosu bu uçuşa güvenli dedi: <strong>%5,3</strong>. Bu uçuş numarası neredeyse hiç gecikmemişti. Ancak bu uçuşu yapacak olan uçak İstanbul'a <strong>57 dakika gecikmeli</strong> indi ve yerde sadece <strong>24 dakika</strong> kalması planlanmıştı.</p>
+            <p class="verdict">Model <strong>%84,6</strong> dedi. Uçak <strong>56 dakika</strong> gecikmeli olarak kalktı.</p>
           </div>
           <div class="case">
             <h4>A46070 → Mineralnye Vody · 19 Temmuz, 21:00</h4>
-            <p>
-              Ters yön. Bu rotanın geçmişi kötü olduğu için arama tablosu
-              <strong>%43,8</strong> ile alarm verdi. Oysa o akşamki uçak
-              zamanında inmişti ve yerde <strong>92 dakikası</strong> vardı.
-            </p>
-            <p class="verdict">
-              Model <strong>%9,6</strong> dedi. Uçuş zamanında kalktı.
-            </p>
+            <p>Diğer yön. Bu güzergahın geçmişi kötüydü, bu yüzden arama tablosu <strong>%43,8</strong> ile alarm verdi. Ancak o akşamki uçak zamanında inmiş ve yerde <strong>92 dakika</strong> kalmıştı.</p>
+            <p class="verdict">Model <strong>%9,6</strong> dedi. Uçak zamanında kalktı.</p>
           </div>
-          <p>
-            İkisi de aynı şeyi gösteriyor: arama tablosu bir uçuşun <em>itibarını</em>
-            bilir, modelse o günkü <em>uçağını</em>. Rötarın büyük kısmı itibardan
-            değil, o sabah bozulan zincirden geliyor.
-          </p>
+          <p>Her ikisi de aynı şeyi gösteriyor: arama tablosu uçuşun <em>geçmişini</em>, model ise o günkü <em>uçağın</em> durumunu biliyor. Gecikmelerin çoğu geçmişten değil, o gün aksayan önceki uçuşlardan kaynaklanıyor.</p>
         </div>
       </section>
 
       <section class="section" data-reveal>
         <div class="section-heading">
-          <p class="eyebrow">Dürüst sınırlar</p>
-          <h2>Modelin nerede işe yaramadığı.</h2>
+          <p class="eyebrow">Dürüst sınırlamalar</p>
+          <h2>Modelin sınırları.</h2>
         </div>
         <ul class="limits">
-          <li>
-            <strong>Bir gün önceden bu model işe yaramaz.</strong> Ölçtüm:
-            aktarma süresi, kalkıştan ortalama 2,3 saat önce belli oluyor ve
-            <strong>24 saat önceden %0'ı</strong> bilinebiliyor. Modelin bütün
-            üstünlüğü bu iki öznitelikten geldiği için, yarının panosunu
-            puanlarken elde 0,716 kalıyor — çıtanın 0,711'inin hemen üstü. Bu
-            yüzden canlı pano arama tablosunda ve bu hava durumlu hibritte kaldı. Doğru çözüm modeli
-            panoya koymak değil, panoyu gün içinde yeniden puanlamak.
-          </li>
-          <li>
-            <strong>Gelen uçuşun rötarı gürültü sınırında.</strong> Tek çalıştırmada
-            +0,003 görünüyor; dört farklı rastgele tohumla ölçtüğümde ortalama
-            <strong>+0,002</strong> ve dördün birinde negatif. Referansın kendi
-            tohum sapması (0,0027) etkiden büyük. Özniteliği tuttum çünkü doğru
-            mekanizma o — ama kazanç olarak sunulamaz.
-          </li>
-          <li>
-            <strong>Uçakların sadece %34'ünü tanıyabiliyorum.</strong> Aktarma
-            süresi ancak ADS-B'de gövde numarasını yakalayabildiğim uçuşlarda
-            hesaplanıyor. OpenSky günde ~554 kalkış hareketi görüyor ama tarifede
-            ~877 kalkış var; mükemmel bir eşleştirme bile %63'te duruyor.
-          </li>
-          <li>
-            <strong>Hava durumu henüz öğrenilebilir değil.</strong> Eğitim
-            aylarında toplam beş saatlik gök gürültülü fırtına var ve o saatlerde
-            rötar oranı normal seyretmiş. Model, örneğinde bulunmayan bir etkiyi
-            öğrenemez. IST'de kışın sis 10 kat, görüş 3 km altı 10 kat artıyor —
-            en kötü ay Şubat, Aralık değil. Bu yüzden hava durumu terimleri kışa
-            kadar beklemede.
-          </li>
-          <li>
-            <strong>Kaç dakika gecikeceğini değil, gecikip gecikmeyeceğini
-            söylüyor.</strong> Rötar süresi satırların yalnızca %28'inde var.
-            Geç/zamanında etiketi tam, ama "45 dakika mı 3 saat mi" sorusunun
-            cevabı çoğu satırda yok.
-          </li>
+          <li><strong>Bir gün öncesinde bu model daha iyi değil.</strong> Ölçülen: yerde kalış süresi, kalkıştan medyan 2,3 saat önce belli oluyor ve <strong>24 saat öncesinden bilinenlerin oranı %0</strong>. Modelin tüm avantajı bu iki özniteliğe dayandığından, yarınki panoyu puanlamak 0,716 — çıtanın 0,711'inin biraz üzerinde — puan veriyor. Bu yüzden canlı pano arama tablosunda ve bu hava durumu farkındalığına sahip hibrit üzerinde kaldı. Çözüm, modeli panoya koymak değil, panoyu gün içinde yeniden puanlamak.</li>
+          <li><strong>Gelen uçuşun gecikmesi gürültü düzeyinde.</strong> Tek bir çalıştırma +0,003 gösteriyor; dört rastgele başlangıç değeri (seed) üzerinde ölçüldüğünde ortalama <strong>+0,002</strong> ve dördünden birinde negatif oluyor. Temel değerin kendi seed yayılımı (0,0027) etkiden daha büyük. Özniteliği doğru mekanizma olduğu için tuttum — ama bir kazanç olarak sunulamıyor.</li>
+          <li><strong>Uçakların sadece %34'ünün kimliğini belirleyebiliyorum.</strong> Yerde kalış süresi yalnızca ADS-B ile yakaladığım uçaklar için var. OpenSky günde yaklaşık 877 planlanan kalkışa karşılık yaklaşık 554 kalkış hareketi görüyor, bu yüzden mükemmel eşleşme bile %63'te duruyor.</li>
+          <li><strong>Hava durumu henüz öğrenilemedi.</strong> Eğitim ayları toplam beş fırtına saati içeriyor ve bu saatlerde gecikme oranı normal seyretti. Bir model, örneklerinde yer almayan bir etkiyi öğrenemez. IST'de kış, sisin ve 3 km'nin altındaki görüş mesafesinin 10 katını getiriyor; en kötü ay Aralık değil, Şubat. Bu yüzden hava durumu terimleri kışı bekliyor.</li>
+          <li><strong>Gecikip gecikmeyeceğini söylüyor, ne kadar gecikeceğini değil.</strong> Gecikme dakikalarla sadece satırların %28'inde mevcut. Gecikme/zamanında etiketleri tamam, ancak "45 dakika veya 3 saat" sorusunun çoğu için cevabı yok.</li>
         </ul>
-        <p class="limits-next">
-          Bunların hepsi ölçülmüş sınırlar, tahmin değil. Bir modelin nerede
-          çalışmadığını bilmek, çalıştığı yeri bilmek kadar sonuçtur.
-        </p>
+        <p class="limits-next">Bunlar tahmin değil, ölçülmüş sınırlar. Bir modelin nerede başarısız olduğunu bilmek, nerede başarılı olduğunu bilmek kadar önemli bir sonuç.</p>
       </section>
 
       <section class="section contact" data-reveal>
         <div class="section-heading">
           <p class="eyebrow">Çalışan yarısı</p>
-          <h2>Kalkış rötar panosu.</h2>
-          <p class="hero-text">
-            Ağustos 2026'dan kapanışa kadar canlı çalışan kısım: planlanan her kalkış,
-            uçmadan önce kendi geçmişine göre puanlandı ve sonra gerçekte ne
-            olduğuyla karşılaştırıldı. Yukarıdaki sınır gereği pano arama tablosunu
-            ve hava durumunu da kullanan bir hibriti kullandı — ve tuttular: veri
-            bozulmadan önce 1.067 gerçek uçuşta AUC 0,729, çevrimdışı testlerinden
-            (0,711–0,716) biraz daha iyi.
-          </p>
+          <h2>Uçuş gecikme panosu.</h2>
+          <p class="hero-text">Ağustos 2026'dan kapanışa kadar canlı olarak yayınlanan bölüm: her planlanan kalkış, uçmadan önce kendi geçmişiyle karşılaştırıldı, ardından gerçekleşenlerle kıyaslandı. Yukarıdaki sınırlama nedeniyle, pano arama tablosunu ve hava durumu farkındalığına sahip bir hibrit kullandı ve bunlar başarılı oldu: veriler bozulmadan önce 1.067 gerçek uçuşta AUC 0,729, çevrimdışı testlerinden (0,711–0,716) biraz daha iyi.</p>
         </div>
         <div class="contact-actions">
           <a class="button primary" href="/tr/board">Arşivlenmiş panoyu aç →</a>
@@ -368,7 +266,7 @@
     </main>
 
     <footer class="footer">
-      <p>Veri: kendi topladığım IST veri seti (aviationstack + OpenSky + METAR) · Python, pandas, scikit-learn</p>
+      <p>Veri: Kendi IST veri setim (aviationstack + OpenSky + METAR) · Python, pandas, scikit-learn</p>
       <p id="year"></p>
     </footer>
 

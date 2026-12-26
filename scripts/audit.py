@@ -167,7 +167,7 @@ def main() -> int:
 
     # 2. Validate every JSON file as strict UTF-8 JSON & check for relative asset paths
     for jf in sorted(ROOT.rglob("*.json")):
-        if ".git" in jf.parts or ".vscode" in jf.parts:
+        if ".git" in jf.parts or ".vscode" in jf.parts or "i18n_work" in jf.parts:
             continue
         rel = jf.relative_to(ROOT).as_posix()
         try:

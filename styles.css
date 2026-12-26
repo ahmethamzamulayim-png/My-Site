@@ -7,6 +7,14 @@
 
 /* palette: İznik çini on white — THY red, cobalt, turquoise, leaf green,
    one color per project. thy-globe.html overrides tokens to stay dark red. */
+/* Overpass ships "·" with zero width, so that one character comes from a system font. */
+@font-face {
+  font-family: "Overpass";
+  font-weight: 400 800;
+  src: local("Segoe UI"), local("Helvetica Neue"), local("Roboto"), local("Arial"), local("Liberation Sans"), local("DejaVu Sans");
+  unicode-range: U+00B7;
+}
+
 :root {
   --bg: #faf7f2;
   --bg-alt: #f1ece4;
@@ -44,7 +52,7 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--text);
-  font-family: "Manrope", sans-serif;
+  font-family: "Overpass", sans-serif;
   background:
     radial-gradient(circle at top left, rgba(232, 25, 50, 0.05), transparent 30%),
     radial-gradient(circle at top right, rgba(232, 25, 50, 0.035), transparent 26%),
@@ -88,7 +96,11 @@ body::before {
   position: sticky;
   top: 0;
   z-index: 10;
-  backdrop-filter: blur(18px);
+  /* near-solid and edge to edge: a blurred, see-through header became unreadable
+     over dark cards and photos. The shadow paints the area beside the box. */
+  background: rgba(252, 248, 243, 0.95);
+  box-shadow: 0 0 0 100vmax rgba(252, 248, 243, 0.95);
+  clip-path: inset(0 -100vmax);
 }
 
 .brand {
@@ -107,8 +119,14 @@ body::before {
   border-radius: 14px;
   background: linear-gradient(145deg, #c0122a, #e81932);
   color: #fff;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Overpass", sans-serif;
   font-weight: 700;
+}
+
+.brand strong,
+.brand small {
+  display: block; /* name above subtitle, not run together on one line */
+  line-height: 1.3;
 }
 
 .brand strong,
@@ -118,7 +136,7 @@ body::before {
 .card h3,
 .timeline-item h3,
 .contact h2 {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Overpass", sans-serif;
   letter-spacing: -0.03em;
 }
 
@@ -177,6 +195,13 @@ textarea:focus-visible,
 .contact p {
   color: var(--muted);
 }
+
+/* default for links nothing else styles, instead of browser blue */
+:where(main, footer, aside) :where(a) {
+  color: var(--accent-2);
+  text-underline-offset: 2px;
+}
+.footer-links a { color: inherit; }
 
 .site-nav {
   display: flex;
@@ -289,6 +314,7 @@ textarea:focus-visible,
 }
 
 .button.primary {
+  border: 0; /* buttons otherwise keep the browser's grey bevel */
   color: #fff;
   background: linear-gradient(135deg, #c0122a, var(--accent));
 }
@@ -418,7 +444,7 @@ textarea:focus-visible,
 }
 
 .treemap .tile strong {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Overpass", sans-serif;
   font-size: 1.05rem; /* one size across every tile — the grid gives them room */
   line-height: 1.18;
   text-wrap: balance; /* spread the wrap evenly instead of one orphan word */
@@ -440,8 +466,8 @@ textarea:focus-visible,
   background: rgba(122, 62, 158, 0.16);
 }
 
-.t-xds strong {
-  font-size: 1.4rem;
+.treemap .t-xds strong {
+  font-size: 1.7rem;
 }
 
 .t-reducer {
@@ -523,7 +549,7 @@ textarea:focus-visible,
 .group-heading {
   grid-column: 1 / -1;
   margin: 30px 0 0;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Overpass", sans-serif;
   font-size: 1.05rem;
   letter-spacing: -0.01em;
 }
@@ -550,7 +576,7 @@ textarea:focus-visible,
 }
 
 .card-metrics strong {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Overpass", sans-serif;
   font-size: 1.2rem;
   letter-spacing: -0.02em;
   color: var(--text);
@@ -631,7 +657,7 @@ textarea:focus-visible,
   font-size: 2rem;
 }
 
-.card-hero > p {
+.card-hero > p:not(.card-tag) {
   max-width: 65ch;
   font-size: 1.05rem;
 }
@@ -699,7 +725,7 @@ textarea:focus-visible,
 .offclock-body .card-tag { color: var(--gold); }
 .offclock-body h3 {
   margin: 0 0 10px;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Overpass", sans-serif;
   letter-spacing: -0.02em;
   font-size: 1.5rem;
 }
@@ -750,7 +776,7 @@ textarea:focus-visible,
 
 .cert strong {
   display: block;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Overpass", sans-serif;
   font-size: 0.95rem;
 }
 
@@ -895,7 +921,28 @@ textarea:focus-visible,
   .site-header {
     align-items: start;
     flex-direction: column;
-    gap: 14px;
+    gap: 8px;
+    padding-top: 12px;
+    padding-bottom: 8px;
+  }
+
+  .site-nav { gap: 6px 14px; }
+
+  .site-nav a { font-size: 0.88rem; }
+
+  .site-nav .lang-toggle {
+    position: absolute; /* beside the name, so the links fit on one row */
+    top: 14px;
+    right: var(--rail);
+  }
+
+  .brand { padding-right: 64px; }
+
+  .brand-mark {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
   }
 
   .hero-copy,
@@ -1039,7 +1086,7 @@ body:has(.card-bb:hover) .custom-cursor { color: #fff; }
   line-height: 1.6;
 }
 .archive-banner b {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Overpass", sans-serif;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   font-size: 0.78rem;
@@ -1085,7 +1132,7 @@ body:has(.card-bb:hover) .custom-cursor { color: #fff; }
 }
 .stat strong {
   display: block;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Overpass", sans-serif;
   font-size: 1.9rem;
   letter-spacing: -0.03em;
 }
@@ -1108,7 +1155,7 @@ body:has(.card-bb:hover) .custom-cursor { color: #fff; }
   padding: 22px;
 }
 .step h3 {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Overpass", sans-serif;
   letter-spacing: -0.03em;
   margin: 0 0 10px;
 }
@@ -1156,7 +1203,7 @@ body:has(.card-bb:hover) .custom-cursor { color: #fff; }
   margin-top: 22px;
 }
 .chart-panel h2 {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Overpass", sans-serif;
   letter-spacing: -0.03em;
   margin: 0 0 6px;
 }
@@ -1200,6 +1247,12 @@ body:has(.card-bb:hover) .custom-cursor { color: #fff; }
   grid-template-columns: repeat(auto-fit, minmax(258px, 1fr));
   gap: 16px;
 }
+/* full-screen globes sit under the header, so it stays clear there */
+body:has(#globe) .site-header {
+  background: none;
+  box-shadow: none;
+  clip-path: none;
+}
 #globe {
   position: fixed;
   inset: 0;
@@ -1207,7 +1260,7 @@ body:has(.card-bb:hover) .custom-cursor { color: #fff; }
 }
 #tip b {
   color: var(--text);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Overpass", sans-serif;
 }
 .globe-panel .eyebrow {
   margin-bottom: 8px;
@@ -1221,7 +1274,7 @@ body:has(.card-bb:hover) .custom-cursor { color: #fff; }
 }
 .detail .droute b {
   color: var(--text);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Overpass", sans-serif;
 }
 .detail .dstats {
   padding-top: 10px;

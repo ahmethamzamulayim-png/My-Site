@@ -15,7 +15,9 @@ if ("IntersectionObserver" in window) {
         }
       });
     },
-    { threshold: 0.16 }
+    // Any visible part counts. A percentage threshold never fires on a section
+    // taller than ~6 screens, which left most of /bearing-universal blank on phones.
+    { threshold: 0, rootMargin: "0px 0px -8% 0px" }
   );
 
   revealElements.forEach((element) => observer.observe(element));
@@ -33,7 +35,7 @@ if (contactForm) {
   const SEND_TIMEOUT_MS = 20000;
   const FALLBACK_MSG = t(
     "Something went wrong — email me directly: ahmet.mulayim@marun.edu.tr",
-    "Bir şeyler ters gitti — doğrudan e-posta at: ahmet.mulayim@marun.edu.tr"
+    "Bir şeyler ters gitti — bana doğrudan e-postayla ulaşabilirsiniz: ahmet.mulayim@marun.edu.tr"
   );
   let submitted = false;
   let giveUpTimer = null;
@@ -43,7 +45,7 @@ if (contactForm) {
     clearTimeout(giveUpTimer);
     submitBtn.disabled = false;
     status.className = "form-status ok";
-    status.textContent = t("Sent — I'll get back to you soon.", "Gönderildi — en kısa sürede dönüş yapacağım.");
+    status.textContent = t("Sent — I'll get back to you soon.", "Gönderildi — Kısa süre içinde size döneceğim.");
     contactForm.reset();
   }
 
@@ -66,7 +68,7 @@ if (contactForm) {
     if (attachBytes > maxAttachBytes) {
       event.preventDefault();
       status.className = "form-status err";
-      status.textContent = t("Attachment too large — 10MB max.", "Ek çok büyük — en fazla 10MB.");
+      status.textContent = t("Attachment too large — 10MB max.", "Ek çok büyük — en fazla 10 MB.");
       return;
     }
 
@@ -85,7 +87,7 @@ if (contactForm) {
       giveUpTimer = setTimeout(() => {
         if (submitted) showFailed(t(
           "Taking too long — it may not have gone through. Email me directly: ahmet.mulayim@marun.edu.tr",
-          "Çok uzun sürüyor — mesaj gitmemiş olabilir. Doğrudan e-posta at: ahmet.mulayim@marun.edu.tr"
+          "Çok uzun sürdü — gitmemiş olabilir. Bana doğrudan e-postayla ulaşabilirsiniz: ahmet.mulayim@marun.edu.tr"
         ));
       }, SEND_TIMEOUT_MS);
       return; // let the native form submission proceed into the iframe

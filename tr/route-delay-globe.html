@@ -3,27 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Rota Rötar Küresi | Ahmet Hamza Mülayim</title>
-    <meta name="description" content="İstanbul'dan en yüksek rötar riskiyle uçan 20 rota, 3B küre üzerinde — gerçek IST veri setinden." />
+    <title>Rota Gecikme Küresi | Ahmet Hamza Mülayim</title>
+    <meta name="description" content="Gerçek IST veri setinden, İstanbul&#x27;dan kalkan en yüksek gecikme riski taşıyan 20 rota — 3D bir küre üzerinde çizilmiş." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e81932'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E" />
     <link rel="canonical" href="https://ahmethmzamlym.engineer/tr/route-delay-globe" />
     <link rel="alternate" hreflang="en" href="https://ahmethmzamlym.engineer/route-delay-globe" />
     <link rel="alternate" hreflang="tr" href="https://ahmethmzamlym.engineer/tr/route-delay-globe" />
     <link rel="alternate" hreflang="x-default" href="https://ahmethmzamlym.engineer/route-delay-globe" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Rota Rötar Küresi | Ahmet Hamza Mülayim" />
-    <meta property="og:description" content="İstanbul'dan en yüksek rötar riskiyle uçan 20 rota, 3B küre üzerinde — gerçek IST veri setinden." />
+    <meta property="og:title" content="Rota Gecikme Küresi | Ahmet Hamza Mülayim" />
+    <meta property="og:description" content="Gerçek IST veri setinden, İstanbul&#x27;dan kalkan en yüksek gecikme riski taşıyan 20 rota — 3D bir küre üzerinde çizilmiş." />
     <meta property="og:url" content="https://ahmethmzamlym.engineer/tr/route-delay-globe" />
     <meta property="og:image" content="https://ahmethmzamlym.engineer/assets/img/og/route-delay-globe.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Rota Rötar Küresi | Ahmet Hamza Mülayim" />
+    <meta property="og:image:alt" content="Rota Gecikme Küresi | Ahmet Hamza Mülayim" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://ahmethmzamlym.engineer/assets/img/og/route-delay-globe.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -71,15 +71,16 @@
       }
       
       .big-count {
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         font-size: 3rem;
         line-height: 1;
         letter-spacing: -0.03em;
       }
       .big-count small {
         display: block;
+        line-height: 1.35;
         margin-top: 4px;
-        font-family: "Manrope", sans-serif;
+        font-family: "Overpass", sans-serif;
         font-size: 0.86rem;
         font-weight: 500;
         color: var(--muted);
@@ -134,7 +135,7 @@
       .routelist button:hover, .routelist button.active { background: var(--panel); }
       .routelist .rank { color: var(--muted); font-size: 0.78rem; width: 18px; flex: none; }
       .routelist .city { flex: 1; font-size: 0.88rem; }
-      .routelist .pct { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 0.85rem; flex: none; }
+      .routelist .pct { font-family: "Overpass", sans-serif; font-weight: 700; font-size: 0.85rem; flex: none; }
       .hint {
         margin-top: 10px;
         padding-top: 10px;
@@ -156,7 +157,7 @@
         box-shadow: var(--shadow);
         backdrop-filter: blur(14px);
       }
-      .detail h2 { margin: 4px 0 2px; font-family: "Space Grotesk", sans-serif; font-size: 1.4rem; letter-spacing: -0.02em; }
+      .detail h2 { margin: 4px 0 2px; font-family: "Overpass", sans-serif; font-size: 1.4rem; letter-spacing: -0.02em; }
       .detail .dmodel { margin: 0 0 12px; font-size: 0.85rem; color: var(--muted); }
       .rbadge {
         display: inline-block;
@@ -171,9 +172,13 @@
       .dreason { font-size: 0.85rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; }
 
       @media (max-width: 900px) {
-        .globe-panel { left: 12px; right: auto; bottom: 12px; top: 90px; width: 220px; padding: 16px; }
-        .big-count { font-size: 2.2rem; }
-        .detail { right: 12px; bottom: 12px; width: min(300px, calc(100vw - 260px)); padding: 16px; }
+        /* bottom sheet, so the globe stays visible; details slide over the list */
+        .globe-panel, .detail {
+          left: 12px; right: 12px; top: auto; bottom: 12px;
+          width: auto; max-height: 44dvh; padding: 16px; overflow-y: auto;
+        }
+        .big-count { font-size: 2rem; }
+        .routelist { flex: none; overflow: visible; }
       }
     </style>
     <script src="https://unpkg.com/globe.gl@2.46.1/dist/globe.gl.min.js"></script>
@@ -204,29 +209,29 @@
       <a class="brand" href="/tr/">
         <span class="brand-mark">A</span>
         <span>
-          <strong>Rota rötar küresi</strong>
+          <strong>Rota gecikme küresi</strong>
           <small>IST veri setinden · 2026-05-01–07-28</small>
         </span>
       </a>
       <nav class="site-nav">
-        <a href="/tr/phase2">← Aşama 2</a>
+        <a href="/tr/phase2">← 2. Aşama</a>
         <a class="lang-toggle" href="/route-delay-globe">EN</a>
       </nav>
     </header>
 
     <main id="main">
-      <div id="globe" role="group" aria-label="IST çıkışlı en yüksek rötar riskli rotaları gösteren 3B küre - aynı veriler için metin listesine bak"></div>
+      <div id="globe" role="group" aria-label="IST&#x27;den en yüksek gecikme riski taşıyan rotaların 3D küresi — aynı veriler metin olarak rota listesinde yer alıyor"></div>
       <div id="tip"></div>
 
       <aside class="globe-panel">
-        <h1 class="sr-only">Rota Rötar Küresi</h1>
-        <p class="eyebrow">En yüksek rötar riski · IST çıkışlı · Temmuz 2026</p>
+        <h1 class="sr-only">Rota Gecikme Küresi</h1>
+        <p class="eyebrow">En yüksek gecikme riski · IST kalkış · Temmuz 2026</p>
         <div class="big-count"><span id="count">20</span><small>rota (≥20 yolcu uçuşu, kargo hariç)</small></div>
         <div class="ramp"></div>
-        <div class="ramp-labels"><span>daha az riskli</span><span>daha riskli</span></div>
+        <div class="ramp-labels"><span>daha düşük risk</span><span>daha yüksek risk</span></div>
         <div class="catlegend" id="catlegend"></div>
         <div class="routelist" id="routelist"></div>
-        <p class="hint">Bir rotaya tıkla veya küre üzerindeki hatta tıkla, detayları gör.</p>
+        <p class="hint">Listedeki bir güzergaha ya da küredeki bir çizgiye tıklayınca detaylar açılıyor.</p>
       </aside>
 
       <aside class="detail" id="detail" hidden>
@@ -263,11 +268,11 @@
        {"icao":"OPKC","name":"Jinnah International Airport","city":"Karachi","lat":24.907,"lon":67.161,"flights":107,"median":16.0,"pct_delayed":54.2,
         "cat":"documented","reason":["2026 incidents: 10+ flights bunched into one departure slot, dense fog dropping visibility to 50m, and immigration processing bottlenecks.","2026 olayları: tek bir kalkış dilimine 10'dan fazla uçuşun yığılması, görüşü 50 metreye düşüren yoğun sis ve pasaport kontrolünde tıkanıklık."]},
        {"icao":"URML","name":"Uytash Airport","city":"Makhachkala","lat":42.817,"lon":47.652,"flights":60,"median":0.0,"pct_delayed":45.0,
-        "cat":"sanctions","reason":["North Caucasus, Russia — the same sanctions-era overflight and coordination friction as Moscow.","Kuzey Kafkasya, Rusya — Moskova ile aynı yaptırım dönemi üstten geçiş ve koordinasyon sürtünmesi."]},
+        "cat":"sanctions","reason":["North Caucasus, Russia — the same sanctions-era overflight and coordination friction as Moscow.","Kuzey Kafkasya, Rusya — Moskova ile aynı yaptırım dönemi üstten geçiş ve koordinasyon sorunları."]},
        {"icao":"OOMS","name":"Muscat International Airport","city":"Muscat/Seeb","lat":23.6,"lon":58.285,"flights":132,"median":11.0,"pct_delayed":43.9,
         "cat":"documented","reason":["2026 saw repeated multi-airline disruption waves (70+ delays in single events) and regional capacity cuts destabilizing the schedule.","2026'da tekrarlayan çok havayollu aksama dalgaları (tek olayda 70+ rötar) ve bölgesel kapasite kesintileri programı istikrarsızlaştırdı."]},
        {"icao":"UWWW","name":"Kurumoch International Airport","city":"Samara","lat":53.505,"lon":50.164,"flights":23,"median":6.0,"pct_delayed":43.5,
-        "cat":"sanctions","reason":["Russia sanctions friction — and only 23 flights in this sample, so treat the percentage cautiously.","Rusya yaptırım sürtünmesi — ayrıca bu örneklemde yalnızca 23 uçuş var, yüzdeyi temkinli okuyun."]},
+        "cat":"sanctions","reason":["Russia sanctions friction — and only 23 flights in this sample, so treat the percentage cautiously.","Rusya yaptırımları — ayrıca bu örneklemde yalnızca 23 uçuş var, yüzdeye temkinli yaklaşmak gerek."]},
        {"icao":"CYYZ","name":"Toronto Pearson International Airport","city":"Toronto","lat":43.676,"lon":-79.629,"flights":111,"median":8.0,"pct_delayed":43.2,
         "cat":"documented","reason":["2026 incident reports name Turkish Airlines directly: tight aircraft rotations at Pearson mean one late inbound ripples through the day's whole schedule.","2026 olay raporları THY'yi doğrudan sayıyor: Pearson'da sıkı uçak rotasyonları, bir gecikmiş inişin günün tüm programına yayılması anlamına geliyor."]},
        {"icao":"LGIR","name":"Heraklion International Nikos Kazantzakis Airport","city":"Heraklion","lat":35.34,"lon":25.18,"flights":63,"median":12.0,"pct_delayed":42.9,
@@ -275,9 +280,9 @@
        {"icao":"VTSP","name":"Phuket International Airport","city":"Phuket","lat":8.113,"lon":98.317,"flights":35,"median":8.0,"pct_delayed":42.9,
         "cat":"documented","reason":["2026: a hard landing shut Phuket's only runway, plus immigration system faults and Dubai/Doha transit-hub chaos feeding through.","2026: sert bir iniş Phuket'in tek pistini kapattı; buna pasaport sistemi arızaları ve Dubai/Doha aktarma merkezlerindeki kaos eklendi."]},
        {"icao":"URMG","name":"Akhmat Kadyrov Grozny International Airport","city":"Grozny","lat":43.388,"lon":45.7,"flights":34,"median":9.0,"pct_delayed":41.2,
-        "cat":"sanctions","reason":["North Caucasus, Russia — same overflight and coordination friction as Moscow.","Kuzey Kafkasya, Rusya — Moskova ile aynı üstten geçiş ve koordinasyon sürtünmesi."]},
+        "cat":"sanctions","reason":["North Caucasus, Russia — same overflight and coordination friction as Moscow.","Kuzey Kafkasya, Rusya — Moskova ile aynı üstten geçiş ve koordinasyon sorunları."]},
        {"icao":"URMO","name":"Beslan Airport","city":"Beslan","lat":43.206,"lon":44.606,"flights":43,"median":0.0,"pct_delayed":37.2,
-        "cat":"sanctions","reason":["North Caucasus, Russia — same overflight and coordination friction as Moscow.","Kuzey Kafkasya, Rusya — Moskova ile aynı üstten geçiş ve koordinasyon sürtünmesi."]},
+        "cat":"sanctions","reason":["North Caucasus, Russia — same overflight and coordination friction as Moscow.","Kuzey Kafkasya, Rusya — Moskova ile aynı üstten geçiş ve koordinasyon sorunları."]},
        {"icao":"SVMI","name":"Simon Bolivar International Airport","city":"Maiquetía","lat":10.601,"lon":-66.991,"flights":35,"median":0.0,"pct_delayed":37.1,
         "cat":"sanctions","reason":["Venezuela remains under heavy US sanctions, complicating fuel, parts, and financial clearing for international carriers.","Venezuela hâlâ ağır ABD yaptırımları altında; bu da uluslararası havayolları için yakıt, yedek parça ve finansal takası zorlaştırıyor."]},
        {"icao":"LGSR","name":"Santorini International Airport","city":"Santorini Island","lat":36.4,"lon":25.479,"flights":28,"median":10.5,"pct_delayed":35.7,
@@ -287,13 +292,13 @@
        {"icao":"OMSJ","name":"Sharjah International Airport","city":"Sharjah","lat":25.329,"lon":55.517,"flights":107,"median":2.0,"pct_delayed":34.6,
         "cat":"documented","reason":["A low-cost, point-to-point hub for the Gulf-South Asia corridor; 2026 saw repeated multi-carrier disruption waves there.","Körfez-Güney Asya koridoru için düşük maliyetli, noktadan noktaya bir merkez; 2026'da orada tekrarlayan çok havayollu aksama dalgaları yaşandı."]},
        {"icao":"HHAS","name":"Asmara International Airport","city":"Asmara","lat":15.292,"lon":38.911,"flights":67,"median":5.0,"pct_delayed":34.3,
-        "cat":"capacity","reason":["Eritrea is diplomatically isolated with almost no resident carriers; foreign airlines serving it face friction other routes don't — Ethiopian Airlines was suspended entirely amid a dispute with authorities.","Eritre diplomatik olarak izole, neredeyse hiç yerleşik havayolu yok; oraya uçan yabancı havayolları başka rotalarda görülmeyen sürtünmeyle karşılaşıyor — Ethiopian Airlines, yetkililerle anlaşmazlık yüzünden tamamen askıya alınmıştı."]},
+        "cat":"capacity","reason":["Eritrea is diplomatically isolated with almost no resident carriers; foreign airlines serving it face friction other routes don't — Ethiopian Airlines was suspended entirely amid a dispute with authorities.","Eritre diplomatik olarak izole, neredeyse hiç yerleşik havayolu yok; oraya uçan yabancı havayolları başka rotalarda görülmeyen zorluklarla karşılaşıyor — Ethiopian Airlines, yetkililerle anlaşmazlık yüzünden tamamen askıya alınmıştı."]},
        {"icao":"OIMM","name":"Shahid Hasheminejad Airport","city":"Mashhad","lat":36.235,"lon":59.641,"flights":59,"median":0.0,"pct_delayed":33.9,
         "cat":"sanctions","reason":["Iran sanctions complicate fuel, parts, and financial clearing for international carriers.","İran yaptırımları uluslararası havayolları için yakıt, yedek parça ve finansal takası zorlaştırıyor."]},
        {"icao":"EBLG","name":"Liège Airport","city":"Grâce-Hollogne","lat":50.639,"lon":5.444,"flights":74,"median":5.5,"pct_delayed":33.8,
         "cat":"caveat","reason":["Data note: Liège lost all scheduled passenger service in Jan 2026 — it's cargo-only. Even after removing flights our detector catches as Turkish Cargo, these 74 remaining ones are still suspect; the detector likely misses cargo flights on a different flight-number block.","Veri notu: Liège Ocak 2026'da tüm yolcu seferlerini kaybetti — artık sadece kargo. Dedektörümüzün Turkish Cargo olarak yakaladığı uçuşlar çıkarıldıktan sonra bile, kalan bu 74 uçuş hâlâ şüpheli; dedektör muhtemelen farklı bir uçuş numarası bloğu kullanan kargo uçuşlarını kaçırıyor."]},
        {"icao":"UWKD","name":"Kazan International Airport","city":"Kazan","lat":55.606,"lon":49.279,"flights":163,"median":0.0,"pct_delayed":32.5,
-        "cat":"sanctions","reason":["Tatarstan, Russia — same sanctions-era overflight and coordination friction as Moscow. Confirmed as a real, year-round Turkish Airlines route (TK429), not a data artifact.","Tataristan, Rusya — Moskova ile aynı yaptırım dönemi üstten geçiş ve koordinasyon sürtünmesi. Yıl boyu gerçek bir THY rotası olduğu doğrulandı (TK429), veri hatası değil."]},
+        "cat":"sanctions","reason":["Tatarstan, Russia — same sanctions-era overflight and coordination friction as Moscow. Confirmed as a real, year-round Turkish Airlines route (TK429), not a data artifact.","Tataristan, Rusya — Moskova ile aynı yaptırım dönemi üstten geçiş ve koordinasyon sorunları. Yıl boyu gerçek bir THY rotası olduğu doğrulandı (TK429), veri hatası değil."]},
        {"icao":"DAAG","name":"Houari Boumediene Airport","city":"Algiers","lat":36.694,"lon":3.215,"flights":610,"median":0.0,"pct_delayed":32.5,
         "cat":"caveat","reason":["Pooled across 8 carriers that diverge sharply: Turkish Airlines itself runs 10.3% delayed (near IST's own baseline), while charter/budget carriers on the same route (Avion Express, Nouvelair, MNG, Fly2Sky) run 60-69% delayed and pull the pooled average way up.","8 havayolu havuzlanmış ve aralarında büyük fark var: Turkish Airlines'ın kendisi %10,3 rötarla uçuyor (IST'nin kendi ortalamasına yakın), aynı rotadaki charter/ucuz havayolları (Avion Express, Nouvelair, MNG, Fly2Sky) ise %60-69 rötarla uçarak havuzlanmış ortalamayı yukarı çekiyor."]},
        {"icao":"UUWW","name":"Vnukovo International Airport","city":"Moscow","lat":55.591,"lon":37.262,"flights":840,"median":0.0,"pct_delayed":31.0,
@@ -374,9 +379,10 @@
       controls.addEventListener("start", () => { controls.autoRotate = false; clearTimeout(idleT); });
       controls.addEventListener("end", () => { if (!reduceMotion) idleT = setTimeout(() => (controls.autoRotate = true), 10000); });
       globe.pointOfView({ lat: 35, lng: 35, altitude: 2.1 });
+      if (matchMedia("(max-width: 900px)").matches) globe.globeOffset([0, -innerHeight * 0.17]); // clear of the bottom sheet
 
       function showTip(d, e) {
-        tip.innerHTML = `<b>${d.city}</b><br>${t("delayed", "rötarlı")}: ${d.pct_delayed}% · ${t("median", "medyan")} ${d.median} ${t("min", "dk")}`;
+        tip.innerHTML = `<b>${d.city}</b><br>${t("delayed", "rötarlı")}: %${String(d.pct_delayed).replace(".", ",")} · ${t("median", "medyan")} ${String(d.median).replace(".", ",")} ${t("min", "dk")}`;
         tip.style.display = "block";
       }
       function hideTip() { tip.style.display = "none"; }
@@ -399,8 +405,8 @@
         $("dreason").textContent = d.reason[li];
         $("droute").innerHTML = `<b>IST</b> (İstanbul) →<br><b>${d.icao}</b> ${d.city}`;
         $("dstats").innerHTML =
-          `${t("Delayed 15+ min","15+ dk rötarlı")}: <b>${d.pct_delayed}%</b><br>` +
-          `${t("Median delay","Medyan rötar")}: <b>${d.median} ${t("min","dk")}</b><br>` +
+          `${t("Delayed 15+ min","15+ dk rötarlı")}: <b>%${String(d.pct_delayed).replace(".", ",")}</b><br>` +
+          `${t("Median delay","Medyan rötar")}: <b>${String(d.median).replace(".", ",")} ${t("min","dk")}</b><br>` +
           `${t("Sample","Örneklem")}: <b>${d.flights}</b> ${t("flights","uçuş")}`;
         renderList();
       }
@@ -419,7 +425,7 @@
             <span class="rank">${i + 1}</span>
             <i style="background:${CATS[d.cat].color};width:7px;height:7px;border-radius:999px;flex:none;margin-right:2px"></i>
             <span class="city">${d.city}</span>
-            <span class="pct" style="color:${riskColor(d.pct_delayed)}">${d.pct_delayed}%</span>
+            <span class="pct" style="color:${riskColor(d.pct_delayed)}">%${String(d.pct_delayed).replace(".", ",")}</span>
           </button>`).join("");
         $("routelist").querySelectorAll("button").forEach(b =>
           b.onclick = () => select(ROUTES[+b.dataset.i]));

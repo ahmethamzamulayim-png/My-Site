@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -77,7 +77,7 @@
       <section class="section" data-reveal>
         <div class="mt-hero">
           <div class="section-heading">
-            <p class="eyebrow">Vehicle dynamics · phone sensors · Nov 2026</p>
+            <p class="eyebrow">Vehicle dynamics · phone sensors · 2026</p>
             <h1>I rebuilt a metro tunnel in 3D from the sensors in my phone.</h1>
             <p class="hero-text">
               Nobody publishes what the inside of a metro tunnel looks like —
@@ -148,7 +148,7 @@
           </div>
           <div class="mt-step">
             <h3><small>Height</small>Barometer</h3>
-            <p>Air pressure drops about 0.12 hPa for every metre you climb. I read it only while the train stands at a platform: while it moves, the air it pushes through the tunnel swings the pressure by more than the climb itself. Between stations the height is drawn as a straight line — interpolated, not measured.</p>
+            <p>Air pressure drops about 0.12 hPa for every metre you climb. I read it only while the train stands at a platform: while it moves, the air it pushes through the tunnel changes the pressure by as much as about 20 m of height would. Between stations the height is drawn as a straight line — interpolated, not measured.</p>
           </div>
           <div class="mt-step">
             <h3><small>Speed</small>Accelerometer</h3>
@@ -206,7 +206,7 @@
             <p>Here the stop is 39 m above the start, so gravity takes about 380 J/kg off the train over the run, for free. If the slope is even, the train starts slowing at 75 km/h (218 J/kg) while still climbing 10.5 m (103 J/kg), so the brakes handle about 115 J/kg — roughly a fifth of the downhill stop.</p>
           </div>
         </div>
-        <p class="mt-note">The split between motion and height assumes an even slope between stations, which the barometer can't confirm (see Limits); the total height between two stops is measured. Motion energies use the measured peak speeds, which run up to ~10% high (see Limits). These are upper bounds for the brakes: rolling resistance and air drag also take a share while slowing. It is also the energy a regenerative drive could try to win back — how much it actually recovers depends on the drive and on whether another train on the line can use it at that moment.</p>
+        <p class="mt-note">The split between motion and height assumes an even slope between stations, which the barometer can't confirm (see Limits); the total height between two stops is measured, except at S7, where it is estimated. Motion energies use the measured peak speeds, which run up to ~11% high (see Limits). These are upper bounds for the brakes: rolling resistance and air drag also take a share while slowing. It is also the energy a regenerative drive could try to win back — how much it actually recovers depends on the drive and on whether another train on the line can use it at that moment.</p>
       </section>
 
       <section class="section" data-reveal>
@@ -250,7 +250,7 @@
         <ul class="mt-limits">
           <li><strong>How deep the tunnel is.</strong> The barometer gives height changes, not depth below ground.</li>
           <li><strong>The shape of the slope between stations.</strong> Moving air hides it; the straight lines between stations are drawn, not measured.</li>
-          <li><strong>Exact top speeds.</strong> The line's published top speed is 80 km/h, yet two stretches peak at 87–89. Pinning the speed to the stops and the distance fixes its average, not its shape, so peaks can be ~10% high — and motion energy, which goes with v², up to ~20%. The height figures don't depend on speed.</li>
+          <li><strong>Exact top speeds.</strong> The line's published top speed is 80 km/h, yet two stretches peak at 87–89. Pinning the speed to the stops and the distance fixes its average, not its shape, so peaks can be ~11% high — and motion energy, which goes with v², up to ~23%. The height figures don't depend on speed.</li>
           <li><strong>A precise plan view.</strong> It follows the mapped track to within 30–130 m at worst; good enough to see every curve, not to survey one.</li>
           <li><strong>Statistics.</strong> Each stretch is drawn from one run. This is a case study of what a phone can measure, not an average of the line.</li>
           <li><strong>Smooth joins.</strong> Each stretch is fitted between its two stations on its own, so the line can show small kinks where stretches meet.</li>

@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -66,7 +66,7 @@
       .homage-hero .eyebrow { color: #ffd7dc; }
       .homage-hero h1 {
         margin: 6px 0 12px;
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         letter-spacing: -0.03em;
         line-height: 0.94;
         font-size: clamp(2.8rem, 7vw, 5rem);
@@ -134,7 +134,7 @@
       .balance .doubt { background: rgba(232, 25, 50, 0.06); border-color: rgba(232, 25, 50, 0.24); }
       .balance h3 {
         margin: 0 0 8px;
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         font-size: 1rem;
       }
       .balance ul { margin: 0; padding-left: 18px; color: var(--muted); line-height: 1.65; font-size: 0.92rem; }
@@ -158,7 +158,7 @@
       .cta-card .eyebrow { color: #ffd7dc; }
       .cta-card h2 {
         margin: 8px 0 10px;
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         letter-spacing: -0.02em;
         font-size: clamp(1.8rem, 4vw, 2.8rem);
         color: #fff;
@@ -183,7 +183,7 @@
       .credits a { color: var(--cobalt); }
       .credits h3 {
         margin: 16px 0 6px;
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         font-size: 0.9rem;
         color: var(--text);
       }
@@ -247,7 +247,7 @@
       <!-- ============ HERO ============ -->
       <section class="hero" style="display:block; padding-top: 0;">
         <div class="homage-hero" data-reveal>
-          <img src="/assets/img/hero-schiphol.jpg" alt="A Concorde airliner, its long white fuselage and drooped nose, on the ground" loading="eager" width="1600" height="1057" />
+          <img src="/assets/img/hero-schiphol.webp" srcset="/assets/img/hero-schiphol-800.webp 800w, /assets/img/hero-schiphol.webp 1600w" sizes="(max-width: 1160px) 100vw, 1120px" alt="A Concorde airliner, its long white fuselage and drooped nose, on the ground" loading="eager" width="1600" height="1057" fetchpriority="high" />
           <div class="scrim"></div>
           <div class="hero-inner">
             <p class="eyebrow">A homage · Jul 2026</p>
@@ -293,7 +293,7 @@
               <h3>Rolled into the light</h3>
               <p>On 11 December 1967 the first Concorde, prototype 001, was rolled out at Toulouse. Long, white and impossibly sharp-nosed, it looked like nothing else — a shape drawn by the physics of flying at twice the speed of sound.</p>
               <figure>
-                <img src="/assets/img/prototype-001.jpg" alt="Concorde prototype 001, registration F-WTSS, preserved in a museum" loading="lazy" width="1600" height="1067" />
+                <img src="/assets/img/prototype-001.webp" srcset="/assets/img/prototype-001-800.webp 800w, /assets/img/prototype-001.webp 1600w" sizes="(max-width: 980px) 100vw, 560px" alt="Concorde prototype 001, registration F-WTSS, preserved in a museum" loading="lazy" width="1600" height="1067" />
                 <figcaption>Prototype 001 (F-WTSS), preserved. Photo: Clemens Vasters, CC BY 2.0.</figcaption>
               </figure>
             </div>
@@ -304,7 +304,7 @@
               <h3>She flies</h3>
               <p>On 2 March 1969 André Turcat lifted 001 off the Toulouse runway for a careful 27-minute first flight. After years of drawings and doubt, Concorde was finally a real aircraft.</p>
               <figure>
-                <img src="/assets/img/maiden-1969.jpg" alt="Concorde's maiden flight in 1969" loading="lazy" width="1000" height="688" />
+                <img src="/assets/img/maiden-1969.webp" srcset="/assets/img/maiden-1969-800.webp 800w, /assets/img/maiden-1969.webp 1000w" sizes="(max-width: 980px) 100vw, 560px" alt="Concorde's maiden flight in 1969" loading="lazy" width="1000" height="688" />
                 <figcaption>The maiden flight, 2 March 1969. Restored photo, CC BY-SA 4.0.</figcaption>
               </figure>
             </div>
@@ -315,7 +315,7 @@
               <h3>Through the barrier</h3>
               <p>Seven months later, on 1 October 1969, 001 pushed past the speed of sound for the first time. The following year it reached Mach 2 — the cruising speed it would keep for the rest of its life.</p>
               <figure>
-                <img src="/assets/img/nose.jpg" alt="Concorde's distinctive drooping nose, close up" loading="lazy" width="1920" height="1280" />
+                <img src="/assets/img/nose.webp" srcset="/assets/img/nose-800.webp 800w, /assets/img/nose.webp 1600w" sizes="(max-width: 980px) 100vw, 560px" alt="Concorde's distinctive drooping nose, close up" loading="lazy" width="1600" height="1067" />
                 <figcaption>The drooping nose, lowered for landing. Photo: Tim Sheerman-Chase, CC BY 2.0.</figcaption>
               </figure>
             </div>
@@ -326,18 +326,18 @@
               <h3>Open for business</h3>
               <p>On 21 January 1976 British Airways and Air France began the world's first scheduled supersonic passenger services on the same day. An ordinary ticket now bought a seat above the weather, at twice the speed of sound.</p>
               <figure>
-                <img src="/assets/img/af-cdg.jpg" alt="An Air France Concorde" loading="lazy" width="1000" height="750" />
+                <img src="/assets/img/af-cdg.webp" srcset="/assets/img/af-cdg-800.webp 800w, /assets/img/af-cdg.webp 1000w" sizes="(max-width: 980px) 100vw, 560px" alt="An Air France Concorde" loading="lazy" width="1000" height="750" />
                 <figcaption>An Air France Concorde. Photo: Syced, CC0.</figcaption>
               </figure>
             </div>
           </div>
           <div class="timeline-item" data-reveal>
-            <span>1976–2000</span>
+            <span>1976–2003</span>
             <div>
               <h3>Twenty-seven years above Mach 2</h3>
               <p>For a generation, Concorde carried presidents, pop stars and business travellers across the Atlantic in under three and a half hours. In 1996 one crossed from New York to London in 2h 52m 59s — a record that still stands. It was never cheap, and never quite profitable, but it was the fastest way for anyone to fly.</p>
               <figure>
-                <img src="/assets/img/schiphol-2.jpg" alt="A Concorde visiting Schiphol during its service years" loading="lazy" width="1000" height="666" />
+                <img src="/assets/img/schiphol-2.webp" srcset="/assets/img/schiphol-2-800.webp 800w, /assets/img/schiphol-2.webp 1000w" sizes="(max-width: 980px) 100vw, 560px" alt="A Concorde visiting Schiphol during its service years" loading="lazy" width="1000" height="666" />
                 <figcaption>Concorde in its service years. Photo: Hans van Dijk / Anefo, CC0.</figcaption>
               </figure>
             </div>
@@ -348,7 +348,7 @@
               <h3>A day that changed everything</h3>
               <p>On 25 July 2000 Air France Flight 4590 crashed shortly after take-off from Paris, killing all 109 people on board and four on the ground. It was Concorde's only fatal accident. The whole fleet was grounded while the cause — debris on the runway that ruptured a fuel tank — was found and fixed.</p>
               <figure>
-                <img src="/assets/img/crash-memorial.jpg" alt="Memorial to the victims of the Concorde accident near Paris" loading="lazy" width="1000" height="667" />
+                <img src="/assets/img/crash-memorial.webp" srcset="/assets/img/crash-memorial-800.webp 800w, /assets/img/crash-memorial.webp 1000w" sizes="(max-width: 980px) 100vw, 560px" alt="Memorial to the victims of the Concorde accident near Paris" loading="lazy" width="1000" height="667" />
                 <figcaption>The memorial near the crash site. Photo: Mike McBey, CC BY 2.0.</figcaption>
               </figure>
             </div>
@@ -359,7 +359,7 @@
               <h3>Back in the air</h3>
               <p>After more than a year of modifications — tougher tyres, protected fuel tanks, reinforced wiring — Concorde returned to service in November 2001. But the world had changed, and passenger numbers never fully recovered.</p>
               <figure>
-                <img src="/assets/img/two-concordes.jpg" alt="Two Concordes preserved side by side" loading="lazy" width="1600" height="1248" />
+                <img src="/assets/img/two-concordes.webp" srcset="/assets/img/two-concordes-800.webp 800w, /assets/img/two-concordes.webp 1600w" sizes="(max-width: 980px) 100vw, 560px" alt="Two Concordes preserved side by side" loading="lazy" width="1600" height="1248" />
                 <figcaption>Two Concordes, preserved. Photo: GerdeeX, CC0.</figcaption>
               </figure>
             </div>
@@ -370,7 +370,7 @@
               <h3>The last landing</h3>
               <p>On 24 October 2003 British Airways flew Concorde's final commercial service, and three aircraft landed at Heathrow together before huge crowds. After 27 years, the age of supersonic airline travel was over.</p>
               <figure>
-                <img src="/assets/img/last-flight.jpg" alt="Concorde on one of its final flights in 2003" loading="lazy" width="1600" height="1059" />
+                <img src="/assets/img/last-flight.webp" srcset="/assets/img/last-flight-800.webp 800w, /assets/img/last-flight.webp 1600w" sizes="(max-width: 980px) 100vw, 560px" alt="Concorde on one of its final flights in 2003" loading="lazy" width="1600" height="1059" />
                 <figcaption>One of Concorde's last flights, 2003. Photo: Can Pac Swire, CC BY-SA 2.0.</figcaption>
               </figure>
             </div>
@@ -381,7 +381,7 @@
               <h3>Nothing has replaced it</h3>
               <p>Two decades on, no airliner has flown passengers faster. Concorde remains the proof that supersonic travel is possible — and the standard any successor still has to beat.</p>
               <figure>
-                <img src="/assets/img/cockpit.jpg" alt="The analogue flight deck of Concorde" loading="lazy" width="1280" height="1920" />
+                <img src="/assets/img/cockpit.webp" srcset="/assets/img/cockpit-800.webp 800w, /assets/img/cockpit.webp 1280w" sizes="(max-width: 980px) 100vw, 560px" alt="The analogue flight deck of Concorde" loading="lazy" width="1280" height="1920" />
                 <figcaption>Concorde's analogue flight deck. Photo: dschwen, CC BY-SA 3.0.</figcaption>
               </figure>
             </div>

@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -71,15 +71,16 @@
       }
       
       .big-count {
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         font-size: 3rem;
         line-height: 1;
         letter-spacing: -0.03em;
       }
       .big-count small {
         display: block;
+        line-height: 1.35;
         margin-top: 4px;
-        font-family: "Manrope", sans-serif;
+        font-family: "Overpass", sans-serif;
         font-size: 0.86rem;
         font-weight: 500;
         color: var(--muted);
@@ -134,7 +135,7 @@
       .routelist button:hover, .routelist button.active { background: var(--panel); }
       .routelist .rank { color: var(--muted); font-size: 0.78rem; width: 18px; flex: none; }
       .routelist .city { flex: 1; font-size: 0.88rem; }
-      .routelist .pct { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 0.85rem; flex: none; }
+      .routelist .pct { font-family: "Overpass", sans-serif; font-weight: 700; font-size: 0.85rem; flex: none; }
       .hint {
         margin-top: 10px;
         padding-top: 10px;
@@ -156,7 +157,7 @@
         box-shadow: var(--shadow);
         backdrop-filter: blur(14px);
       }
-      .detail h2 { margin: 4px 0 2px; font-family: "Space Grotesk", sans-serif; font-size: 1.4rem; letter-spacing: -0.02em; }
+      .detail h2 { margin: 4px 0 2px; font-family: "Overpass", sans-serif; font-size: 1.4rem; letter-spacing: -0.02em; }
       .detail .dmodel { margin: 0 0 12px; font-size: 0.85rem; color: var(--muted); }
       .rbadge {
         display: inline-block;
@@ -171,9 +172,13 @@
       .dreason { font-size: 0.85rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; }
 
       @media (max-width: 900px) {
-        .globe-panel { left: 12px; right: auto; bottom: 12px; top: 90px; width: 220px; padding: 16px; }
-        .big-count { font-size: 2.2rem; }
-        .detail { right: 12px; bottom: 12px; width: min(300px, calc(100vw - 260px)); padding: 16px; }
+        /* bottom sheet, so the globe stays visible; details slide over the list */
+        .globe-panel, .detail {
+          left: 12px; right: 12px; top: auto; bottom: 12px;
+          width: auto; max-height: 44dvh; padding: 16px; overflow-y: auto;
+        }
+        .big-count { font-size: 2rem; }
+        .routelist { flex: none; overflow: visible; }
       }
     </style>
     <script src="https://unpkg.com/globe.gl@2.46.1/dist/globe.gl.min.js"></script>
@@ -374,6 +379,7 @@
       controls.addEventListener("start", () => { controls.autoRotate = false; clearTimeout(idleT); });
       controls.addEventListener("end", () => { if (!reduceMotion) idleT = setTimeout(() => (controls.autoRotate = true), 10000); });
       globe.pointOfView({ lat: 35, lng: 35, altitude: 2.1 });
+      if (matchMedia("(max-width: 900px)").matches) globe.globeOffset([0, -innerHeight * 0.17]); // clear of the bottom sheet
 
       function showTip(d, e) {
         tip.innerHTML = `<b>${d.city}</b><br>${t("delayed", "rötarlı")}: ${d.pct_delayed}% · ${t("median", "medyan")} ${d.median} ${t("min", "dk")}`;

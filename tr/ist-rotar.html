@@ -3,27 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>IST Rötar Veri Seti | Ahmet Hamza Mülayim</title>
-    <meta name="description" content="İstanbul Havalimanı (IST/LTFM) için Mayıs – Ekim 2026 arasında toplanan açık uçuş rötarı veri seti. Arşiv; sayılar temiz döneme (Mayıs – Eylül 2026) sabitlendi." />
+    <title>IST Uçuş Gecikmesi Veri Seti | Ahmet Hamza Mülayim</title>
+    <meta name="description" content="İstanbul Havalimanı (IST/LTFM) için Mayıs – Ekim 2026 döneminde toplanan açık uçuş gecikmesi veri seti. Arşivlenmiş; rakamlar temiz dönem olan Mayıs – Eylül 2026&#x27;da dondurulmuş." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e81932'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E" />
     <link rel="canonical" href="https://ahmethmzamlym.engineer/tr/ist-rotar" />
     <link rel="alternate" hreflang="en" href="https://ahmethmzamlym.engineer/ist-rotar" />
     <link rel="alternate" hreflang="tr" href="https://ahmethmzamlym.engineer/tr/ist-rotar" />
     <link rel="alternate" hreflang="x-default" href="https://ahmethmzamlym.engineer/ist-rotar" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="IST Rötar Veri Seti | Ahmet Hamza Mülayim" />
-    <meta property="og:description" content="İstanbul Havalimanı (IST/LTFM) için Mayıs – Ekim 2026 arasında toplanan açık uçuş rötarı veri seti. Arşiv; sayılar temiz döneme (Mayıs – Eylül 2026) sabitlendi." />
+    <meta property="og:title" content="IST Uçuş Gecikmesi Veri Seti | Ahmet Hamza Mülayim" />
+    <meta property="og:description" content="İstanbul Havalimanı (IST/LTFM) için Mayıs – Ekim 2026 döneminde toplanan açık uçuş gecikmesi veri seti. Arşivlenmiş; rakamlar temiz dönem olan Mayıs – Eylül 2026&#x27;da dondurulmuş." />
     <meta property="og:url" content="https://ahmethmzamlym.engineer/tr/ist-rotar" />
     <meta property="og:image" content="https://ahmethmzamlym.engineer/assets/img/og/ist-rotar.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="IST Rötar Veri Seti | Ahmet Hamza Mülayim" />
+    <meta property="og:image:alt" content="IST Uçuş Gecikmesi Veri Seti | Ahmet Hamza Mülayim" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://ahmethmzamlym.engineer/assets/img/og/ist-rotar.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -45,7 +45,7 @@
       .dash-badge.stale { color: var(--accent-2); border-color: var(--accent-2); }
       .stat-grid { margin-top: 16px; }
       .stat-head {
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         letter-spacing: -0.02em;
         font-size: 1.05rem;
         margin: 30px 0 0;
@@ -62,7 +62,7 @@
       }
       
       .chart-panel h3 {
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         letter-spacing: -0.03em;
         margin: 0 0 14px;
       }
@@ -83,7 +83,7 @@
       }
 
       .quest h3 {
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         letter-spacing: -0.02em;
         margin: 8px 0;
       }
@@ -147,42 +147,35 @@
 
     <main id="main">
       <section class="section" data-reveal>
-        <div class="archive-banner"><b>Arşiv</b><span>Bu proje Kasım 2026'da kapatıldı. Aşağıdaki sayılar temiz döneme, 1 Mayıs – 12 Eylül 2026'ya sabitlendi. <a href="/tr/ist-shutdown">Neden kapattım →</a></span></div>
+        <div class="archive-banner"><b>Arşiv</b><span>Bu proje Kasım 2026'da kapatıldı. Aşağıdaki rakamlar temiz dönem olan 1 Mayıs - 12 Eylül 2026 tarihleri itibarıyla dondurulmuştur. <a href="/tr/ist-shutdown">Neden kapattım →</a></span></div>
         <div class="section-heading">
           <p class="eyebrow">Arşivlenmiş veri projesi · Mayıs – Ekim 2026</p>
-          <h1><span>IST rötar veri seti</span> <span id="badge" class="dash-badge">yükleniyor…</span></h1>
-          <p class="hero-text">
-            İstanbul Havalimanı (LTFM) için serbestçe paylaşılabilen, her gün
-            güncellenen bir rötar veri seti yok — araştırma arşivleri var ama
-            yılda dört ay, iki yıl gerideler ve satırları paylaşmak yasak. Bu
-            proje diğerini inşa etti: OpenSky ve aviationstack'ten uçuşları
-            birleştirdi — Mayıs–Temmuz 2026 için ücretli geçmiş veri, sonra Ekim'e
-            kadar her gece toplama — ve bu veriyle bir rötar tahmin modeli eğitildi.
-          </p>
+          <h1><span>IST gecikme veri seti</span> <span id="badge" class="dash-badge">yükleniyor…</span></h1>
+          <p class="hero-text">İstanbul Havalimanı (LTFM) için açıkça yeniden dağıtılabilir, günlük olarak güncellenen bir gecikme veri seti bulunmuyor; araştırma arşivleri mevcut, ancak bunlar yılda dört ay, iki yıl geriden ve satırların paylaşılmasını yasaklayan şartlar altında çalışıyor. Bu proje, OpenSky ve aviationstack'ten gelen uçuşları birleştirerek eksik olan türü oluşturdu; Mayıs–Temmuz 2026 için geçmiş veri satın alındı, ardından Ekim ayına kadar her gece veri toplandı ve bu verilerle bir gecikme tahmin modeli eğitildi.</p>
         </div>
 
         <h2 class="stat-head">Veri toplama</h2>
         <div class="stat-grid">
           <div class="stat"><strong id="days">—</strong><span>Toplanan gün (temiz dönem)</span></div>
-          <div class="stat"><strong id="crossval">—</strong><span>ADS-B ile doğrulanmış · OpenSky</span></div>
+          <div class="stat"><strong id="crossval">—</strong><span>ADS-B ile çapraz doğrulanan · OpenSky</span></div>
           <div class="stat"><strong id="total">—</strong><span>Kaydedilen uçuş</span></div>
         </div>
-        <p class="warmup">Tarihsel aylar yalnızca tarife kaynaklı (aviationstack) — ADS-B doğrulaması içermiyor. ADS-B (OpenSky) çapraz kontrolü sadece canlı günlük toplamada var ve ücretsiz katman bir günün uçuşlarının ancak yarısına ulaşıyor, bu yüzden yukarıdaki doğrulanmış sayı veri setinin küçük bir kısmını kapsıyor.</p>
+        <p class="warmup">Geçmiş aylar tarife kaynaklıdır (aviationstack) ve hiç ADS-B içermez. Sadece günlük canlı veri ADS-B (OpenSky) ile çapraz kontrol ediliyor ve ücretsiz katman, belirli bir günün uçuşlarının yaklaşık yarısına ulaşıyor. Bu yüzden yukarıdaki teyit edilen sayı, veri setinin küçük bir kısmını kapsıyor.</p>
         <h2 class="stat-head" id="punchead">Dakiklik</h2>
         <div class="stat-grid">
-          <div class="stat late"><strong id="late">—</strong><span>Rötarlı (15+ dk)</span></div>
+          <div class="stat late"><strong id="late">—</strong><span>Gecikmeli (15+ dk)</span></div>
           <div class="stat ontime"><strong id="ontime">—</strong><span>Zamanında</span></div>
-          <div class="stat"><strong id="median">—</strong><span>Rötarlıysa medyan gecikme</span></div>
+          <div class="stat"><strong id="median">—</strong><span>Geciktiğinde medyan gecikme</span></div>
         </div>
-        <p class="warmup" id="warm" hidden>ısınma dönemi — yüzdeler henüz oturmadı</p>
-        <p class="warmup">Ölçülen: kapıdan planlanan ayrılışa göre gerçek kalkış rötarı (taxi süresi hariç), yalnızca kalkışlar.</p>
+        <p class="warmup" id="warm" hidden>ısınma dönemi — oranlar henüz oturmadı</p>
+        <p class="warmup">Ölçülen: planlanan geri itmeye (pushback) göre kapıdan ayrılış dakikliği (taksi süresi hariç), sadece kalkışlar.</p>
         <p class="warmup" id="provnote" hidden></p>
       </section>
 
       <section class="section" data-reveal id="boardsection" hidden>
         <div class="section-heading">
           <p class="eyebrow">Günlük döküm</p>
-          <h2>Bir günün verisini incele</h2>
+          <h2>Tek bir güne yakından bakış</h2>
         </div>
         <label class="daypick-label">
           <span>Gün:</span>
@@ -193,18 +186,18 @@
       </section>
 
       <section class="section" data-reveal>
-        <div class="offline" id="offline">Az önce en güncel veri yüklenemedi — büyük ihtimalle geçici. Birazdan yeniden dene.</div>
+        <div class="offline" id="offline">En son veriler yüklenemedi — muhtemelen geçici bir sorun. Sayfayı biraz sonra yenilemek genellikle yeterli.</div>
         <div id="charts">
           <div class="chart-panel">
-            <h3>Toplanan uçuş sayısı (kümülatif)</h3>
+            <h3>Toplanan uçuşlar (kümülatif)</h3>
             <canvas id="c1" height="110"></canvas>
           </div>
           <div class="chart-panel">
-            <h3>Günlük ortalama kalkış rötarı (dk)</h3>
+            <h3>Günlük ortalama kalkış gecikmesi (dakika)</h3>
             <canvas id="c2" height="110"></canvas>
           </div>
           <div class="chart-panel" id="histpanel" hidden>
-            <h3>Kalkış rötarı dağılımı (dk)</h3>
+            <h3>Kalkış gecikmesi dağılımı (dakika)</h3>
             <canvas id="c3" height="110"></canvas>
           </div>
         </div>
@@ -215,9 +208,7 @@
         <div class="section-heading">
           <p class="eyebrow">Nasıl bitti</p>
           <h2>Veri toplama Ekim 2026'da durdu</h2>
-          <p class="hero-text">
-            Veri hattı Mayıs'tan Ekim 2026'ya kadar çalıştı. Eylül'de bir tarife sağlayıcısı rötar tanımını sessizce değiştirdi, Ekim'de OpenSky aracısı çöktü; ikisi de haftalarca fark edilmedi ve Kasım'da hattı kapattım.
-          </p>
+          <p class="hero-text">Veri hattı Mayıs'tan Ekim 2026'ya kadar sürdü. Bir tarife sağlayıcısı Eylül ayında gecikme tanımını sessizce değiştirdi ve OpenSky aktarma sunucusu Ekim ayında başarısız oldu; her ikisi de haftalarca fark edilmedi ve ben de Kasım ayında onu kapattım.</p>
         </div>
         <div class="contact-actions">
           <a class="button primary" href="/tr/ist-shutdown">Nedenini oku →</a>
@@ -361,7 +352,7 @@
 
           Chart.defaults.color = "#6f6878";
           Chart.defaults.borderColor = "rgba(43, 39, 50, 0.12)";
-          Chart.defaults.font.family = '"Manrope", sans-serif';
+          Chart.defaults.font.family = '"Overpass", sans-serif';
           const scales = () => ({ x: { grid: { display: false } },
             y: { beginAtZero: true, title: { display: true, text: t("min", "dk") } } });
 

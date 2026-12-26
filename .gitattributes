@@ -1,0 +1,3 @@
+# These run on Linux; Windows line endings would break them.
+server/*.sh   text eol=lf
+server/Caddyfile text eol=lf

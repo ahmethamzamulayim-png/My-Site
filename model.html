@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -43,7 +43,7 @@
       }
 
       .fig h3 {
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         letter-spacing: -0.03em;
         margin: 0 0 6px;
       }
@@ -82,7 +82,7 @@
         margin-top: 22px;
       }
       .case h4 {
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         letter-spacing: -0.02em;
         margin: 0 0 8px;
         font-size: 1.02rem;
@@ -139,8 +139,8 @@
           <p class="hero-text">Unlike US airports, Istanbul Airport publishes no historical delay data. So I collected the dataset myself, from May to October 2026 — schedules, ADS-B movements and METARs. This page is about the model built on it: how it was built, why it was built that way, and where it stops.</p>
         </div>
         <div class="stat-grid">
-          <div class="stat"><strong>0,742</strong><span>AUC — against my own lookup table's 0.711</span></div>
-          <div class="stat"><strong>3.44x</strong><span>lift in the riskiest 10%, against the day's own delay rate</span></div>
+          <div class="stat"><strong>0.742</strong><span>AUC — against my own lookup table's 0.711</span></div>
+          <div class="stat"><strong>3.43x</strong><span>lift in the riskiest 10%, against the day's own delay rate</span></div>
           <div class="stat"><strong>63,481</strong><span>flights across 92 days — all of it collected by me</span></div>
           <div class="stat"><strong>56.6%</strong><span>real delay rate on turnarounds under 60 min; the lookup table says 20.7%</span></div>
         </div>
@@ -188,10 +188,10 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Lookup table (the bar)</td><td>0,711</td><td>0,1060</td><td>2,98</td></tr>
-                <tr><td>Hybrid tree</td><td>0,716</td><td>0,1054</td><td>3,03</td></tr>
-                <tr><td>+ turnaround time</td><td>0,739</td><td>0,1003</td><td>3,44</td></tr>
-                <tr class="best"><td>+ inbound flight's delay</td><td>0,742</td><td>0,0996</td><td>3,43</td></tr>
+                <tr><td>Lookup table (the bar)</td><td>0.711</td><td>0.1060</td><td>2.98</td></tr>
+                <tr><td>Hybrid tree</td><td>0.716</td><td>0.1054</td><td>3.03</td></tr>
+                <tr><td>+ turnaround time</td><td>0.739</td><td>0.1003</td><td>3.44</td></tr>
+                <tr class="best"><td>+ inbound flight's delay</td><td>0.742</td><td>0.0996</td><td>3.43</td></tr>
               </tbody>
             </table>
           </div>
@@ -212,9 +212,9 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><td>under 60 min</td><td>579</td><td class="bad">%56,6</td><td>%20,7</td><td class="hi">%48,8</td></tr>
-                <tr><td>60–90 dk</td><td>1.557</td><td>%14,5</td><td>%12,3</td><td>%11,9</td></tr>
-                <tr><td>90 min and over</td><td>6.841</td><td>%9,7</td><td>%8,3</td><td>%6,9</td></tr>
+                <tr><td>under 60 min</td><td>579</td><td class="bad">56.6%</td><td>20.7%</td><td class="hi">48.8%</td></tr>
+                <tr><td>60–90 min</td><td>1,557</td><td>14.5%</td><td>12.3%</td><td>11.9%</td></tr>
+                <tr><td>90 min and over</td><td>6,841</td><td>9.7%</td><td>8.3%</td><td>6.9%</td></tr>
               </tbody>
             </table>
           </div>

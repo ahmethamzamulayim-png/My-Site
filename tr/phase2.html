@@ -3,27 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Aşama 2: Rötar Tahmini | Ahmet Hamza Mülayim</title>
-    <meta name="description" content="IST rötar veri seti üzerine inşa edilen rötar tahmin modeli yol haritası ve ilk bulgular — saatlik, haftalık, aylık trafik ve 3 havalimanı karşılaştırması." />
+    <title>Aşama 2: Gecikme Tahmini | Ahmet Hamza Mülayim</title>
+    <meta name="description" content="IST gecikme veri setine dayalı bir gecikme tahmin modeli için yol haritası ve erken bulgular — saatlik, haftalık, aylık trafik ve 3 havalimanı karşılaştırması." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e81932'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E" />
     <link rel="canonical" href="https://ahmethmzamlym.engineer/tr/phase2" />
     <link rel="alternate" hreflang="en" href="https://ahmethmzamlym.engineer/phase2" />
     <link rel="alternate" hreflang="tr" href="https://ahmethmzamlym.engineer/tr/phase2" />
     <link rel="alternate" hreflang="x-default" href="https://ahmethmzamlym.engineer/phase2" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Aşama 2: Rötar Tahmini | Ahmet Hamza Mülayim" />
-    <meta property="og:description" content="IST rötar veri seti üzerine inşa edilen rötar tahmin modeli yol haritası ve ilk bulgular — saatlik, haftalık, aylık trafik ve 3 havalimanı karşılaştırması." />
+    <meta property="og:title" content="Aşama 2: Gecikme Tahmini | Ahmet Hamza Mülayim" />
+    <meta property="og:description" content="IST gecikme veri setine dayalı bir gecikme tahmin modeli için yol haritası ve erken bulgular — saatlik, haftalık, aylık trafik ve 3 havalimanı karşılaştırması." />
     <meta property="og:url" content="https://ahmethmzamlym.engineer/tr/phase2" />
     <meta property="og:image" content="https://ahmethmzamlym.engineer/assets/img/og/phase2.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Aşama 2: Rötar Tahmini | Ahmet Hamza Mülayim" />
+    <meta property="og:image:alt" content="Aşama 2: Gecikme Tahmini | Ahmet Hamza Mülayim" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://ahmethmzamlym.engineer/assets/img/og/phase2.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -37,7 +37,7 @@
       .quest.link { cursor: pointer; text-decoration: none; display: block; color: inherit; }
       .quest.link:hover { filter: brightness(0.97); }
       .quest h2 {
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         letter-spacing: -0.02em;
         margin: 8px 0;
       }
@@ -45,7 +45,7 @@
       .quest-tag.done { color: var(--leaf); }
 
       .chart-panel h3 {
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         letter-spacing: -0.03em;
         margin: 0 0 6px;
       }
@@ -59,7 +59,7 @@
         line-height: 1.6;
         font-size: 0.95rem;
       }
-      .callout b { font-family: "Space Grotesk", sans-serif; }
+      .callout b { font-family: "Overpass", sans-serif; }
       /* airport toggle pills: double as the legend for the weekly/monthly charts */
       .airport-toggles { display: flex; gap: 10px; margin: 4px 0 18px; flex-wrap: wrap; }
       .apill {
@@ -112,60 +112,36 @@
 
     <main id="main">
       <section class="section" data-reveal>
-        <div class="archive-banner"><b>Arşiv</b><span>Bu yol haritası, IST veri hattı Kasım 2026'da kapatılınca sona erdi. Bitenler aşağıda bağlantılı; kalanı yapılmayacak. <a href="/tr/ist-shutdown">Neden kapattım →</a></span></div>
+        <div class="archive-banner"><b>Arşiv</b><span>Bu yol haritası, IST veri hattının Kasım 2026'da kapatılmasıyla sona erdi. Aşağıda tamamlananlar yer alıyor; geri kalanı inşa edilmeyecek. <a href="/tr/ist-shutdown">Neden kapattım →</a></span></div>
         <div class="section-heading">
-          <p class="eyebrow">Aşama 2 · Temmuz–Ağustos 2026</p>
-          <h1>IST veri setiyle rötar tahmini</h1>
-          <p class="hero-text">
-            IST rötar veri seti üzerine inşa edilen ikinci aşama: bir rötar tahmin
-            modeli, ve bu modeli inşa ederken yolda öğrenilen somut bulgular.
-            Aşağıda yol haritası ve ilk sonuçlar var.
-          </p>
+          <p class="eyebrow">2. Aşama · Temmuz–Ağustos 2026</p>
+          <h1>IST veri setinde gecikme tahmini</h1>
+          <p class="hero-text">İkinci aşama IST gecikme veri setine dayanarak oluşturuldu: bir gecikme tahmin modeli ve bu süreçte öğrenilen somut bulgular. Yol haritası ve ilk sonuçlar aşağıda yer alıyor.</p>
         </div>
       </section>
 
       <section class="section" data-reveal>
         <a class="quest main link" href="/tr/model">
           <span class="quest-tag">Öncelik · ana görev · hazır →</span>
-          <h2>Rötar tahmin modeli</h2>
-          <p>
-            Bir uçuşun 15+ dk rötarlı kalkma olasılığını tahmin et — kalkış saati,
-            havayolu, rota, hava durumu ve uçağın önceki bacağından. Mayıs–Haziran'da
-            eğitildi, Temmuz'da körlemesine test edildi: referans tablo 0,711,
-            model <strong>0,742</strong> AUC; en riskli %10'da 3,44 kat rötar.
-            Asıl fark uçağın kendisinden geliyor — yerde 60 dakikadan az kalan
-            uçuşların %56,6'sı geç kalkıyor, referans tablo ise %20,7 diyor.
-            Nasıl kurulduğu, iki gerçek örnek ve nerede işe yaramadığı →
-          </p>
+          <h2>Gecikme tahmin modeli</h2>
+          <p>Bir uçağın 15+ dakika gecikme ihtimalini — kalkış saati, havayolu, rota, hava durumu ve uçağın önceki uçuşuna göre tahmin etme. Mayıs-Haziran'da eğitilmiş, Temmuz'da kör test edilmiş: arama tablosu 0,711, model <strong>0,742</strong> AUC, en riskli %10'da gecikme oranı 3,43 katı. Fark uçağın kendisinden geliyor — uçağı yerde 60 dakikadan az kalan uçuşların %56,6'sı geç kalkıyor, oysa arama tablosu %20,7 diyor. Nasıl yapıldı, iki gerçek vaka ve nerede başarısız olduğu →</p>
         </a>
 
         <div class="quest-grid">
           <a class="quest link" href="#sidequest1">
             <span class="quest-tag done">Yan görev · ilk sonuçlar hazır ↓</span>
-            <h2>Havalimanının nabzı</h2>
-            <p>
-              IST'nin ritmi: saatlik kalkış/iniş dalgaları, haftanın günlerine ve
-              aylara göre trafik, 3 havalimanı karşılaştırması. Kotasız ve
-              eksiksiz — sadece ADS-B hareketlerinden.
-            </p>
+            <h2>Havalimanının günlük trafiği</h2>
+            <p>IST'nin trafik düzeni: saatlik kalkış/varış dalgaları, haftanın günü ve aya göre trafik, 3 havalimanı karşılaştırması. ADS-B hareketlerinden elde edilen, kısıtlamasız ve eksiksiz veriler.</p>
           </a>
           <a class="quest link" href="/tr/route-delay-globe">
             <span class="quest-tag done">Yan görev · hazır →</span>
-            <h2>Rota rötar küresi</h2>
-            <p>
-              İstanbul'dan en yüksek rötar riskiyle uçan 20 rota, 3B küre
-              üzerinde — her rota gerçek rötar oranıyla renklendirilmiş. THY
-              küresinin veriye dayalı, tarihsel kuzeni.
-            </p>
+            <h2>Rota gecikme küresi</h2>
+            <p>İstanbul'dan kalkan ve gecikme riski en yüksek 20 rota, 3 boyutlu bir küre üzerinde — her biri gerçek gecikme oranına göre renklendirilmiş. THY küresinin geçmiş verilere dayanan hâli.</p>
           </a>
           <div class="quest">
             <span class="quest-tag alt">Yan görev</span>
-            <h2>Filo & uçak rotasyonu</h2>
-            <p>
-              Uçakları kuyruk numarasıyla (icao24) izle: hangi tipler uçuyor, bir
-              uçak günde kaç sefer dönüyor, aktarma süreleri ne kadar sıkışık. Hem
-              somut bilgi hem de tahmin modelinin en güçlü özelliği.
-            </p>
+            <h2>Filo ve uçak rotasyonu</h2>
+            <p>Uçakların kuyruk numarasına (icao24) göre takibi: hangi tipler uçuyor, tek bir uçak günde kaç sefer yapıyor, yerde kalış süreleri ne kadar kısa. Hem somut bilgi hem de tahmin modelinin en güçlü özniteliği.</p>
           </div>
         </div>
       </section>
@@ -173,39 +149,30 @@
       <section class="section" data-reveal id="sidequest1">
         <div class="section-heading">
           <p class="eyebrow">Yan görev 1</p>
-          <h2>Havalimanının nabzı</h2>
-          <p class="hero-text">
-            131.334 uçuşluk IST veri setinden, saatlik/haftalık/aylık trafik
-            desenleri ve 3 havalimanının karşılaştırması. Bu bir anlık görüntü —
-            veri büyüdükçe yenilenecek.
-          </p>
+          <h2>Havalimanının günlük trafiği</h2>
+          <p class="hero-text">131.334 uçuşluk IST veri setinden: saatlik/haftalık/aylık trafik kalıpları ve 3 havalimanı karşılaştırması. Bir anlık görüntü — veriler büyüdükçe yenilenecek.</p>
         </div>
 
         <div class="chart-panel">
-          <h3>Saatlik ortalama: kalkışlar ve inişler (İstanbul saati)</h3>
-          <p class="note">Her çubuk, o saatte tipik bir günde ortalama kaç uçuşun kalktığını/indiğini gösteriyor (85 günlük veri, günlere bölünmüş toplam değil). Çubuğun üzerine gel, tam ortalamayı gör.</p>
+          <h3>Saatlik ortalama: kalkışlar ve inişler (İstanbul yerel saati)</h3>
+          <p class="note">Her çubuk, tipik bir günde (85 günlük veriden — ham çok günlük toplam değil) o saatte gerçekleşen ortalama uçuş sayısını gösterir. Çubuğun üzerine gelince kesin ortalama görünüyor.</p>
           <canvas id="c-hourly" height="110"></canvas>
           <div class="callout">
-            <b>Gece-yatışı deseni:</b> kalkışlar İstanbul saatiyle <b>07:00</b>'de
-            (sabah dalgası), inen uçuşlar ise <b>22:00–23:00</b>'te (gece dalgası)
-            zirve yapıyor. Aradaki ~8-9 saat, gece inen bir uçağın mürettebat
-            dinlenme kuralları nedeniyle beklemesi gereken ve ertesi sabah tekrar
-            uçabilmesi için gereken süreye denk geliyor — Aşama 2'nin "uçak
-            rotasyonu" özelliğinin tam olarak yakalamaya çalıştığı mekanizma bu.
+            <b>Gece yatısı deseni:</b> kalkışlar İstanbul yerel saatiyle en yüksek noktasına <b>07:00</b>'de (sabah dalgası) ulaşıyor, inişler ise <b>22:00–23:00</b>'te (gece dalgası). Bu 8-9 saatlik fark, gece inen bir uçağın sabah dalgasında tekrar uçmaya hazır hale gelmeden önce yerde beklemesi gereken süreyle (ekip dinlenme kuralları) örtüşüyor. 2. Aşamadaki "uçak rotasyonu" özniteliğinin yakalaması gereken mekanizma tam da bu.
           </div>
         </div>
 
         <div class="chart-panel">
           <h3>3 havalimanı karşılaştırması</h3>
-          <p class="note">Havalimanlarını aç/kapat — grafikler ona göre güncellenir.</p>
+          <p class="note">Havalimanları açılıp kapatılabiliyor — grafikler buna göre güncelleniyor.</p>
           <div class="airport-toggles" id="airport-toggles"></div>
 
-          <h3 style="margin-top: 22px">Haftalık ortalama: hangi günler yoğun</h3>
-          <p class="note">Her çubuk, o haftanın gününde (ör. tüm Pazarların ortalaması) tipik olarak görülen uçuş sayısı.</p>
+          <h3 style="margin-top: 22px">Haftalık ortalama: hangi günler en yoğun?</h3>
+          <p class="note">Her çubuk, o haftanın günündeki tipik uçuş sayısını gösterir (örneğin, verilerdeki her Pazar gününün ortalaması).</p>
           <canvas id="c-weekly" height="110"></canvas>
 
-          <h3 style="margin-top: 28px">Aylık ortalama: Mayıs–Temmuz (günlük)</h3>
-          <p class="note">Ay içindeki günlük ortalama uçuş sayısı — toplam değil, böylece eksik günü olan Temmuz (27 gün) ve Haziran (27 gün, küçük bir toplama boşluğu) diğer aylarla adil karşılaştırılabiliyor.</p>
+          <h3 style="margin-top: 28px">Aylık ortalama: Mayıs–Temmuz (günde)</h3>
+          <p class="note">Her ayın kendi içindeki ortalama günlük uçuş sayısı — toplam değil — böylece eksik Temmuz (27 gün) ve Haziran (27 gün, küçük bir veri toplama boşluğu) tam aylarla adil biçimde karşılaştırılabiliyor.</p>
           <canvas id="c-monthly" height="100"></canvas>
         </div>
       </section>
@@ -251,7 +218,7 @@
       // ------------------------------------------------------------------
       Chart.defaults.color = "#6f6878";
       Chart.defaults.borderColor = "rgba(43, 39, 50, 0.12)";
-      Chart.defaults.font.family = '"Manrope", sans-serif';
+      Chart.defaults.font.family = '"Overpass", sans-serif';
       const noGridX = { x: { grid: { display: false } }, y: { beginAtZero: true } };
 
       const hourlyChart = new Chart(document.getElementById("c-hourly"), {

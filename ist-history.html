@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -59,7 +59,7 @@
 
       .bignum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; margin-top: 30px; }
       .bignum div { border-left: 2px solid rgba(255,255,255,0.25); padding-left: 14px; }
-      .bignum strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 1.6rem; letter-spacing: -0.03em; color: #fff; }
+      .bignum strong { display: block; font-family: "Overpass", sans-serif; font-size: 1.6rem; letter-spacing: -0.03em; color: #fff; }
       .bignum span { color: rgba(255,255,255,0.66); font-size: 0.82rem; line-height: 1.45; }
 
       /* alternating photo + text chapters */
@@ -79,28 +79,28 @@
       .ch-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
       .ch-body { padding: 32px var(--rail); }
       .ch-body .when {
-        font-family: "Space Grotesk", sans-serif;
+        font-family: "Overpass", sans-serif;
         font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
         color: var(--accent); margin: 0 0 8px;
       }
-      .ch-body h3 { font-family: "Space Grotesk", sans-serif; letter-spacing: -0.03em; margin: 0 0 12px; }
+      .ch-body h3 { font-family: "Overpass", sans-serif; letter-spacing: -0.03em; margin: 0 0 12px; }
       .ch-body p { color: var(--muted); line-height: 1.7; margin: 0 0 12px; }
       .ch-body p b, .ch-body p strong { color: var(--text); }
       .ch-fact {
         margin-top: 14px; padding-left: 13px; border-left: 2px solid var(--line);
         font-size: 0.88rem; color: var(--muted);
       }
-      .ch-fact b { color: var(--text); font-family: "Space Grotesk", sans-serif; }
+      .ch-fact b { color: var(--text); font-family: "Overpass", sans-serif; }
 
       /* passenger infographic — plain bars, one hue, magnitude over time */
       .pax { margin-top: 8px; }
       .pax-row { display: grid; grid-template-columns: 54px 1fr 96px; align-items: center; gap: 12px; margin-bottom: 9px; }
-      .pax-row .yr { font-family: "Space Grotesk", sans-serif; color: var(--muted); font-size: 0.86rem; }
+      .pax-row .yr { font-family: "Overpass", sans-serif; color: var(--muted); font-size: 0.86rem; }
       .pax-bar { display: block; height: 22px; border-radius: 4px; background: var(--vol); min-width: 3px; }
       /* bars are scaled so stated capacity IS 100% of the track, so a dashed
          right edge on every row draws the capacity line exactly, for free */
       .pax-track { display: block; border-right: 2px dashed rgba(43, 39, 50, 0.3); }
-      .pax-row .val { font-family: "Space Grotesk", sans-serif; font-size: 0.9rem; color: var(--text); }
+      .pax-row .val { font-family: "Overpass", sans-serif; font-size: 0.9rem; color: var(--text); }
       .pax-row .val small { color: var(--muted); font-weight: 400; }
       .pax-cap { display: flex; align-items: center; gap: 9px; margin-top: 12px; color: var(--muted); font-size: 0.82rem; }
       .pax-cap i { display: inline-block; width: 16px; border-top: 2px dashed var(--muted); }
@@ -110,7 +110,7 @@
         border-radius: var(--radius); box-shadow: var(--shadow);
         padding: 26px var(--rail); margin-top: 22px;
       }
-      .chart-card h3 { font-family: "Space Grotesk", sans-serif; letter-spacing: -0.03em; margin: 0 0 4px; }
+      .chart-card h3 { font-family: "Overpass", sans-serif; letter-spacing: -0.03em; margin: 0 0 4px; }
       .chart-card .sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 18px; }
       .chart-wrap { position: relative; overflow-x: auto; }
       .chart-wrap svg { display: block; width: 100%; height: auto; min-width: 520px; }
@@ -119,7 +119,7 @@
         border-radius: 10px; padding: 8px 11px; font-size: 0.8rem; line-height: 1.4;
         opacity: 0; transition: opacity 0.12s; white-space: nowrap; z-index: 5;
       }
-      .tip b { font-family: "Space Grotesk", sans-serif; }
+      .tip b { font-family: "Overpass", sans-serif; }
       .evkey { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; color: var(--muted); font-size: 0.82rem; }
       .evkey span::before {
         content: ""; display: inline-block; width: 10px; height: 0;
@@ -131,7 +131,7 @@
       .sat-stage img.on { opacity: 1; }
       .sat-year {
         position: absolute; left: 14px; bottom: 12px; z-index: 2;
-        font-family: "Space Grotesk", sans-serif; color: #fff;
+        font-family: "Overpass", sans-serif; color: #fff;
         text-shadow: 0 2px 12px rgba(0,0,0,0.7); pointer-events: none;
       }
       .sat-year b { display: block; font-size: 2rem; letter-spacing: -0.03em; line-height: 1; }
@@ -206,7 +206,7 @@
     <main id="main">
       <section class="section" data-reveal>
         <div class="ph-hero">
-          <img src="/assets/img/ist-hero.jpg" alt="Istanbul Airport terminal" width="1600" height="663" />
+          <img src="/assets/img/ist-hero.webp" srcset="/assets/img/ist-hero-800.webp 800w, /assets/img/ist-hero.webp 1600w" sizes="(max-width: 1160px) 100vw, 1120px" alt="Istanbul Airport terminal" width="1600" height="663" fetchpriority="high" />
           <div class="scrim"></div>
           <div class="inner">
             <p class="eyebrow">Aviation · infrastructure and data · Aug 2026</p>
@@ -230,7 +230,7 @@
         </div>
 
         <article class="chapter" data-reveal>
-          <div class="ch-media"><img src="/assets/img/ist-ataturk-2007.jpg" alt="Istanbul Atatürk Airport in 2007" loading="lazy" width="1920" height="555" /></div>
+          <div class="ch-media"><img src="/assets/img/ist-ataturk-2007.webp" srcset="/assets/img/ist-ataturk-2007-800.webp 800w, /assets/img/ist-ataturk-2007.webp 1600w" sizes="(max-width: 980px) 100vw, 560px" alt="Istanbul Atatürk Airport in 2007" loading="lazy" width="1600" height="463" /></div>
           <div class="ch-body">
             <p class="when">May 2013 · the tender</p>
             <h3>Atatürk had run out of room</h3>
@@ -240,7 +240,7 @@
         </article>
 
         <article class="chapter flip" data-reveal>
-          <div class="ch-media"><img src="/assets/img/ist-aerial.jpg" alt="Aerial view of Istanbul Airport" loading="lazy" width="1920" height="1192" /></div>
+          <div class="ch-media"><img src="/assets/img/ist-aerial.webp" srcset="/assets/img/ist-aerial-800.webp 800w, /assets/img/ist-aerial.webp 1600w" sizes="(max-width: 980px) 100vw, 560px" alt="Aerial view of Istanbul Airport" loading="lazy" width="1600" height="993" /></div>
           <div class="ch-body">
             <p class="when">The ground</p>
             <h3>Built over abandoned mines</h3>
@@ -263,7 +263,7 @@
         </div>
 
         <article class="chapter" data-reveal>
-          <div class="ch-media"><img src="/assets/img/ist-entrance.jpg" alt="Istanbul Airport terminal entrance" loading="lazy" width="1600" height="1200" /></div>
+          <div class="ch-media"><img src="/assets/img/ist-entrance.webp" srcset="/assets/img/ist-entrance-800.webp 800w, /assets/img/ist-entrance.webp 1600w" sizes="(max-width: 980px) 100vw, 560px" alt="Istanbul Airport terminal entrance" loading="lazy" width="1600" height="1200" /></div>
           <div class="ch-body">
             <p class="when">29–31 October 2018 · opening</p>
             <h3>It opened, but it was not called IST</h3>
@@ -273,7 +273,7 @@
         </article>
 
         <article class="chapter flip" data-reveal>
-          <div class="ch-media"><img src="/assets/img/ist-terminal.jpg" alt="Istanbul Airport terminal interior" loading="lazy" width="1200" height="800" /></div>
+          <div class="ch-media"><img src="/assets/img/ist-terminal.webp" srcset="/assets/img/ist-terminal-800.webp 800w, /assets/img/ist-terminal.webp 1200w" sizes="(max-width: 980px) 100vw, 560px" alt="Istanbul Airport terminal interior" loading="lazy" width="1200" height="800" /></div>
           <div class="ch-body">
             <p class="when">5–6 April 2019 · the Big Move</p>
             <h3>45 hours allowed, finished in 29</h3>
@@ -283,7 +283,7 @@
         </article>
 
         <article class="chapter" data-reveal>
-          <div class="ch-media"><img src="/assets/img/ist-metro.jpg" alt="M11 metro station at Istanbul Airport" loading="lazy" width="1600" height="1067" /></div>
+          <div class="ch-media"><img src="/assets/img/ist-metro.webp" srcset="/assets/img/ist-metro-800.webp 800w, /assets/img/ist-metro.webp 1600w" sizes="(max-width: 980px) 100vw, 560px" alt="M11 metro station at Istanbul Airport" loading="lazy" width="1600" height="1067" /></div>
           <div class="ch-body">
             <p class="when">22 January 2023 · M11</p>
             <h3>A metro was built to reach it</h3>
@@ -294,8 +294,8 @@
 
         <article class="chapter flip" data-reveal>
           <div class="ch-media duo">
-            <img src="/assets/img/ist-thy-apron.jpg" alt="Turkish Airlines aircraft on the apron at Istanbul Airport" loading="lazy" width="1920" height="1440" />
-            <img src="/assets/img/ist-redwings.jpg" alt="A Red Wings Sukhoi Superjet on stand at Istanbul Airport" loading="lazy" width="1600" height="1000" />
+            <img src="/assets/img/ist-thy-apron.webp" srcset="/assets/img/ist-thy-apron-800.webp 800w, /assets/img/ist-thy-apron.webp 1600w" sizes="(max-width: 980px) 100vw, 560px" alt="Turkish Airlines aircraft on the apron at Istanbul Airport" loading="lazy" width="1600" height="1200" />
+            <img src="/assets/img/ist-redwings.webp" srcset="/assets/img/ist-redwings-800.webp 800w, /assets/img/ist-redwings.webp 1600w" sizes="(max-width: 980px) 100vw, 560px" alt="A Red Wings Sukhoi Superjet on stand at Istanbul Airport" loading="lazy" width="1600" height="1000" />
           </div>
           <div class="ch-body">
             <p class="when">2025 · 1st in the world</p>
@@ -347,7 +347,7 @@
 
         <article class="chapter" data-reveal style="margin-top: 22px">
           <div class="ch-media" style="background: linear-gradient(135deg,#1b1f2a,#2b2132 55%,#3a1d24); display: grid; place-items: center;">
-            <span style="font-family:'Space Grotesk',sans-serif; color:#fff; text-align:center; line-height:1.1;">
+            <span style="font-family:'Overpass',sans-serif; color:#fff; text-align:center; line-height:1.1;">
               <span style="display:block; font-size:2.6rem; font-weight:700; letter-spacing:-0.03em;">18.95 → 11.90</span>
               <span style="display:block; font-size:0.8rem; opacity:0.6; margin-top:8px;">minutes · per departure</span>
             </span>
@@ -366,7 +366,7 @@
           <p class="eyebrow">Sources and images</p>
           <h2>Every number here comes from somewhere countable.</h2>
         </div>
-        <p class="srcs">Traffic and delay figures are from the EUROCONTROL Performance Review Unit's open datasets: <em>Airport Traffic</em> (daily IFR movements, 2018–2026) and <em>All / ATC pre-departure delays</em> (daily, all causes). © European Organisation for the Safety of Air Navigation (EUROCONTROL). The data may be reproduced in whole or in part providing this copyright notice and disclaimer are included; EUROCONTROL makes no warranty, implied or express, as to the accuracy, completeness or usefulness of the information, and the interpretations here do not necessarily reflect EUROCONTROL's official views. Satellite frames are Sentinel-2 L2A true-colour scenes (contains modified Copernicus Sentinel data 2017–2025) from the open archive on AWS. Ranking and passenger figures are ACI World and İGA statements. Tender, cost, site and metro details come from İGA's environmental impact assessment and contemporary reporting. I have not found an explanation for the 90.9 minutes per departure recorded on 1 October 2023 — traffic was normal that day.</p>
+        <p class="srcs">Traffic and delay figures are from the EUROCONTROL Performance Review Unit's open datasets: <em>Airport Traffic</em> (daily IFR movements, 2018–2026) and <em>All / ATC pre-departure delays</em> (daily, all causes). © European Organisation for the Safety of Air Navigation (EUROCONTROL). The data may be reproduced in whole or in part providing this copyright notice and disclaimer are included; EUROCONTROL makes no warranty, implied or express, as to the accuracy, completeness or usefulness of the information, and the interpretations here do not necessarily reflect EUROCONTROL's official views. Satellite frames are Sentinel-2 L2A true-colour scenes (contains modified Copernicus Sentinel data 2017–2025) from the open archive on AWS. Ranking and passenger figures are ACI World and İGA statements. Tender, cost, site and metro details come from İGA's environmental impact assessment and contemporary reporting. Reports differ on how long the move took: 29 hours matches <a href="https://www.munich-airport.com/international/successful-opening-of-the-largest-airport-in-the-world">Munich Airport's account</a> (more than sixteen hours ahead of the 45-hour plan), while other reports give 33 or 41. I have not found an explanation for the 90.9 minutes per departure recorded on 1 October 2023 — traffic was normal that day.</p>
         <ul class="credit-list" id="credits"></ul>
       </section>
     </main>
@@ -494,12 +494,17 @@
         range.max = frames.length - 1;
         const imgs = frames.map((f, i) => {
           const im = new Image();
-          im.src = f.file;
           im.alt = "Istanbul Airport from Sentinel-2, " + f.date;
           if (i === 0) im.className = "on";
           stage.insertBefore(im, stage.firstChild);
           return im;
         });
+        // ~1 MB of frames: load them all together, but only once the reader gets close
+        new IntersectionObserver((es, ob) => {
+          if (!es.some(e => e.isIntersecting)) return;
+          ob.disconnect();
+          imgs.forEach((im, i) => { im.src = frames[i].file; });
+        }, { rootMargin: "900px" }).observe(stage);
         let at = 0, timer = null;
         const show = i => {
           at = ((i % frames.length) + frames.length) % frames.length;

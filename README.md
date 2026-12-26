@@ -57,10 +57,13 @@ Every airborne Turkish Airlines flight on an interactive 3D globe ([globe.gl](ht
 | `i18n.js` | Exposes `t(en, tr)` / `fmt(n)` / `getLang()` for pages that render content at runtime (live data, charts, tooltips), reading the fixed language off `<html lang>` |
 | `thy-globe-proxy-deno.ts` | Deno Deploy proxy that feeds the flight globe (see above) |
 | `countries-110m.geojson` | Vector world map used by the globe pages |
+| `notable-flights.js` | The Concorde fly-through (route geometry, chase camera, afterburners), shared by the EN and TR pages |
+| `assets/world-50m.bin.gz` | Detailed world map for the Concorde globe, built by `scripts/build_world_map.mjs` from Natural Earth 1:50m |
 | `board.json` / `summary.json` | Pre-scored IST flight data read by `board.html`, `route-delay-globe.html`, etc. |
 | `data-ist-history.json` / `data-ist-satellite.json` | Data behind `ist-history.html`'s timeline and satellite timelapse |
 | `metro/` | WhereisMyRide hub & 3D metro tunnel data (`wimr.json`, `tube.json`, `bus.json`), scripts, styles, and Tekir mascot |
 | `reducer/` | Pipe reducer configurator script, `manifest.json`, flow visuals, and 128 `.glb` preview models |
 | `assets/img/og/` | Per-page social preview images |
 | `scripts/audit.py` | Automated static audit (UTF-8 JSON, EN/TR parity, links, OG, CLS dimensions, JS syntax), also run in GitHub Actions (`.github/workflows/audit.yml`) |
+| `server/` | Everything for running the site on a real server (AWS): setup, config, deploy and check scripts, with a step-by-step [guide](server/README.md) |
 | `CNAME` | Custom domain for GitHub Pages |

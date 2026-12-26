@@ -4,7 +4,7 @@ const tt = (en, tr) => (window.t ? t(en, tr) : en);
 const TR = () => window.getLang && getLang() === "tr";
 const nf = (v, d = 0) => Number(v).toLocaleString(TR() ? "tr-TR" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 const pc = (s) => (TR() ? "%" + s : s + "%");
-const KMH = () => (TR() ? "km/s" : "km/h");
+const KMH = () => (TR() ? "km/h" : "km/h");
 
 const [W, TB, BUS] = await Promise.all(
   ["/metro/wimr.json", "/metro/tube.json", "/metro/bus.json"].map((u) =>
@@ -80,12 +80,12 @@ function hover(H, T, B, fmtRow) {
   const v = col("v_kmh"), vl = col("v_linear_kmh");
   const { g, ys } = frame(H, T, B, 0, 100, 25, KMH());
   let s = g + xAxis(H, B);
-  s += `<line x1="${L}" x2="${CW - R}" y1="${ys(80)}" y2="${ys(80)}" class="limit"/><text x="${L + 6}" y="${ys(80) - 6}" class="lbl muted">${tt("line's top speed, 80", "hattın azami hızı, 80")}</text>`;
+  s += `<line x1="${L}" x2="${CW - R}" y1="${ys(80)}" y2="${ys(80)}" class="limit"/><text x="${L + 6}" y="${ys(80) - 6}" class="lbl muted">${tt("line's top speed, 80", "hattın en yüksek hızı, 80")}</text>`;
   s += line(ys, vl, "", "#b08a1e") + line(ys, v, "", "#1d4ed8");
   const im = v.indexOf(Math.max(...v));
-  s += `<text x="${xs(tS[im]) - 10}" y="${ys(v[im]) - 10}" class="lbl" text-anchor="end">${tt("raw, pinned to both stops + distance", "ham, iki duruşa + mesafeye sabitli")}</text>`;
+  s += `<text x="${xs(tS[im]) - 10}" y="${ys(v[im]) - 10}" class="lbl" text-anchor="end">${tt("raw, pinned to both stops + distance", "ham, iki duruşa + mesafeye sabitlenmiş")}</text>`;
   s += `<text x="${xs(tS[Math.round(tS.length * 0.55)])}" y="${ys(Math.max(...vl.slice(Math.round(tS.length * 0.5)))) - 10}" class="lbl muted">${tt("Android's linear acceleration, integrated", "Android'in doğrusal ivmesi, integrali alınmış")}</text>`;
-  s += hover(H, T, B, (i) => `${nf(tS[i], 0)} s · ${tt("pinned", "sabitli")} ${nf(v[i])} ${KMH()} · Android ${nf(vl[i])} ${KMH()}`);
+  s += hover(H, T, B, (i) => `${nf(tS[i], 0)} s · ${tt("pinned", "sabitlenmiş")} ${nf(v[i])} ${KMH()} · Android ${nf(vl[i])} ${KMH()}`);
   document.getElementById("c-speed").innerHTML = `<svg viewBox="0 0 ${CW} ${H}" role="img" aria-label="${tt("Speed over one run: the pinned estimate against Android's linear acceleration integrated", "Bir seferde hız: sabitlenmiş tahmin ve Android'in doğrusal ivmesinin integrali")}">${s}</svg>`;
 })();
 
@@ -119,7 +119,7 @@ function hover(H, T, B, fmtRow) {
   s2 += `<text x="${CW - R}" y="${f2.ys(m2) + 14}" class="lbl" text-anchor="end">${tt("power per kg, a·v (accelerometer)", "kg başına güç, a·v (ivmeölçer)")}</text>`;
   s2 += hover(H2, 22, 30, (i) => `${nf(tS[i])} s · a·v ${nf(av[i], 1)} W/kg · a ${nf(a[i], 2)} m/s² · v ${nf(vKmh[i])} ${KMH()}`);
   document.getElementById("c-magnet").innerHTML =
-    `<svg viewBox="0 0 ${CW} ${H1}" role="img" aria-label="${tt("Magnetic field from the motors over one run", "Bir seferde motorlardan gelen manyetik alan")}">${s1}</svg>` +
+    `<svg viewBox="0 0 ${CW} ${H1}" role="img" aria-label="${tt("Magnetic field from the motors over one run", "Motorlardan bir seferde gelen manyetik alan")}">${s1}</svg>` +
     `<svg viewBox="0 0 ${CW} ${H2}" role="img" aria-label="${tt("Power per kilogram over the same run", "Aynı seferde kilogram başına güç")}">${s2}</svg>`;
 })();
 
@@ -136,7 +136,7 @@ function hover(H, T, B, fmtRow) {
   let g = "";
   for (let v = 0; v <= hi + 1e-9; v += 0.2) g += `<line x1="${L}" x2="${CW - R}" y1="${ys(v)}" y2="${ys(v)}" class="${v ? "grid" : "base"}"/><text x="${L - 8}" y="${ys(v) + 4}" class="ax" text-anchor="end">${nf(v, 1)}</text>`;
   for (let f = 0; f <= 1.001; f += 0.25) g += `<text x="${xg(f)}" y="${H - B + 18}" class="ax" text-anchor="middle">${pc(nf(f * 100))}</text>`;
-  g += `<text x="${CW - R}" y="${H - 4}" class="ax" text-anchor="end">${tt("position along the route", "güzergâhtaki konum")}</text>`;
+  g += `<text x="${CW - R}" y="${H - 4}" class="ax" text-anchor="end">${tt("position along the route", "güzergah üzerindeki konum")}</text>`;
   g += `<text x="${L - 8}" y="${T - 10}" class="ax" text-anchor="end">${tt("variance", "varyans")}</text>`;
   for (const [s, c, dash, name] of series) {
     g += `<polyline fill="none" stroke="${c}" stroke-width="2.2" stroke-dasharray="${dash}" stroke-linejoin="round" points="${s.spread.map((v, i) => `${xg(G[i]).toFixed(1)},${ys(v).toFixed(1)}`).join(" ")}"/>`;
@@ -145,14 +145,14 @@ function hover(H, T, B, fmtRow) {
   const mid = Math.round(G.length * 0.3);
   g += `<text x="${xg(G[mid])}" y="${ys(Math.max(F1.spread[mid], F2.spread[mid])) - 14}" class="lbl" text-anchor="middle">${tt("frequent line", "sık hat")}</text>`;
   g += `<text x="${xg(G[mid])}" y="${ys(Math.min(I1.spread[mid], BUS.lines.infrequent["2"].spread[mid])) + 22}" class="lbl" text-anchor="middle">${tt("infrequent line", "seyrek hat")}</text>`;
-  document.getElementById("c-spread").innerHTML = `<svg viewBox="0 0 ${CW} ${H}" role="img" aria-label="${tt("How uneven the gaps between buses get along the route, for both lines", "İki hatta otobüsler arasındaki araların güzergâh boyunca ne kadar düzensizleştiği")}">${g}</svg>`;
+  document.getElementById("c-spread").innerHTML = `<svg viewBox="0 0 ${CW} ${H}" role="img" aria-label="${tt("How uneven the gaps between buses get along the route, for both lines", "Her iki hat için de otobüsler arasındaki aralıkların güzergah boyunca ne kadar düzensiz olduğu")}">${g}</svg>`;
 })();
 
 // 5. buses: where the end-of-route spread comes from (shares add to 100%)
 (function busShare() {
   const rows = [[F1, tt("frequent, direction 1", "sık hat, 1. yön")], [F2, tt("frequent, direction 2", "sık hat, 2. yön")]];
   const H = rows.length * 46 + 34, x0 = 170, x1 = CW - 20, wbar = x1 - x0;
-  const parts = [["start", "#b08a1e", tt("at the start", "başta")], ["feedback", "#c2410c", tt("feedback", "geri besleme")], ["noise", "#1d4ed8", tt("random delays", "rastgele gecikmeler")]];
+  const parts = [["start", "#b08a1e", tt("at the start", "başlangıçta")], ["feedback", "#c2410c", tt("feedback", "geri besleme")], ["noise", "#1d4ed8", tt("random delays", "rastgele gecikmeler")]];
   let g = "";
   rows.forEach(([s, name], r) => {
     const y = 14 + r * 46;
@@ -166,7 +166,7 @@ function hover(H, T, B, fmtRow) {
       x += w;
     }
   });
-  document.getElementById("c-share").innerHTML = `<svg viewBox="0 0 ${CW} ${H}" role="img" aria-label="${tt("Share of the end-of-route spread already present at the start, grown by feedback, and added by random delays", "Güzergâh sonundaki saçılmanın baştan gelen, geri beslemenin büyüttüğü ve rastgele gecikmelerin eklediği payları")}">${g}</svg>`;
+  document.getElementById("c-share").innerHTML = `<svg viewBox="0 0 ${CW} ${H}" role="img" aria-label="${tt("Share of the end-of-route spread already present at the start, grown by feedback, and added by random delays", "Güzergah sonundaki yayılmanın payları: başta zaten var olan, geri beslemeyle büyüyen ve rastgele gecikmelerin eklediği")}">${g}</svg>`;
 })();
 
 document.documentElement.classList.add("wimr-ready");

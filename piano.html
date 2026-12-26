@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -39,7 +39,7 @@
       .piece-grid .piece-card:nth-child(5) { border-top-color: var(--gold); }
       .piece-grid .piece-card:nth-child(6) { border-top-color: var(--plum); }
       .piece-card .composer { margin: 0; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); }
-      .piece-card h3 { margin: 0; font-family: "Space Grotesk", sans-serif; letter-spacing: -0.02em; font-size: 1.18rem; line-height: 1.25; }
+      .piece-card h3 { margin: 0; font-family: "Overpass", sans-serif; letter-spacing: -0.02em; font-size: 1.18rem; line-height: 1.25; }
       .piece-card .lore { margin: 0; color: var(--muted); line-height: 1.65; font-size: 0.92rem; flex: 1; }
       .piece-card .piece-credit { margin: 0; font-size: 0.72rem; color: var(--muted); opacity: 0.8; }
       .piece-card .piece-credit a { color: inherit; }
@@ -793,11 +793,15 @@
         }
       }
 
+      let drawnAt = -1, drawnNotes = null;
       function drawLoop() {
         requestAnimationFrame(drawLoop);
+        const now = Tone.Transport.seconds;
+        if (now === drawnAt && songNotes === drawnNotes) return; // nothing moved
+        drawnAt = now;
+        drawnNotes = songNotes;
         fallCtx.clearRect(0, 0, TOTAL_WIDTH, FALL_H);
 
-        const now = Tone.Transport.seconds;
         const pxPerSec = FALL_H / LOOKAHEAD;
         for (const n of songNotes) {
           const dt = n.time - now;
@@ -819,7 +823,13 @@
       // ------------------------------------------------------------------
       renderKeyboard();
       renderFeatured();
-      initAudio();
+      // The samples are ~4 MB: fetch them when the keyboard comes near the screen
+      // or on the first key press, tap or click, not on every page visit.
+      const startAudio = () => { if (!sampler) initAudio(); };
+      new IntersectionObserver((es, ob) => {
+        if (es.some(e => e.isIntersecting)) { ob.disconnect(); startAudio(); }
+      }, { rootMargin: "500px" }).observe(document.getElementById("stageScroll"));
+      ["pointerdown", "keydown"].forEach(ev => window.addEventListener(ev, startAudio, { once: true, capture: true }));
       requestAnimationFrame(drawLoop);
       const stageScroll = document.getElementById("stageScroll");
       stageScroll.scrollLeft = keyGeom[60].x - stageScroll.clientWidth / 2 + WHITE_W;

@@ -34,7 +34,7 @@
 #tube3d canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 #tube3d.nogl { display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; color: var(--muted); }
 .stlabel {
-  position: absolute; left: 0; top: 0; pointer-events: none; font: 700 0.78rem "Space Grotesk", sans-serif;
+  position: absolute; left: 0; top: 0; pointer-events: none; font: 700 0.78rem "Overpass", sans-serif;
   background: rgba(255, 255, 255, 0.88); border: 1px solid var(--line); border-radius: 8px; padding: 2px 7px; color: var(--text);
 }
 .mt-tip {
@@ -46,7 +46,7 @@
   background: rgba(255, 255, 255, 0.92); border: 1px solid var(--line); border-radius: 16px; padding: 6px 14px 6px 6px;
   font-size: 0.84rem; line-height: 1.45; box-shadow: 0 8px 22px rgba(58, 40, 28, 0.12);
 }
-.mt-hud b { font-family: "Space Grotesk", sans-serif; }
+.mt-hud b { font-family: "Overpass", sans-serif; }
 .ph { font-weight: 700; }
 .ph-traction { color: #c2410c; }
 .ph-cruise { color: #8a6a12; }
@@ -55,17 +55,17 @@
 
 .mt-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 22px; }
 .mt-step { background: var(--panel-strong); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
-.mt-step h3 { font-family: "Space Grotesk", sans-serif; letter-spacing: -0.03em; margin: 0 0 10px; }
+.mt-step h3 { font-family: "Overpass", sans-serif; letter-spacing: -0.03em; margin: 0 0 10px; }
 .mt-step h3 small { display: block; color: #8a5a2b; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
 .mt-step p { margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.6; }
 
 .mt-panel { background: var(--panel-strong); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; margin-top: 22px; }
 .mt-chart svg { width: 100%; height: auto; display: block; overflow: visible; }
-.mt-chart .ax { font: 500 11px Manrope, sans-serif; fill: var(--muted); }
-.mt-chart .stt { font: 700 11px "Space Grotesk", sans-serif; fill: var(--text); }
-.mt-chart .lbl { font: 600 12px Manrope, sans-serif; fill: var(--text); }
+.mt-chart .ax { font: 500 11px Overpass, sans-serif; fill: var(--muted); }
+.mt-chart .stt { font: 700 11px "Overpass", sans-serif; fill: var(--text); }
+.mt-chart .lbl { font: 600 12px Overpass, sans-serif; fill: var(--text); }
 .mt-chart .lbl.muted { fill: var(--muted); }
-.mt-chart .val { font: 700 12px "Space Grotesk", sans-serif; fill: var(--text); }
+.mt-chart .val { font: 700 12px "Overpass", sans-serif; fill: var(--text); }
 .mt-chart .grid { stroke: var(--line); stroke-width: 1; }
 .mt-chart .base { stroke: rgba(43, 39, 50, 0.35); stroke-width: 1; }
 .mt-chart .stl { stroke: rgba(43, 39, 50, 0.1); stroke-width: 1; stroke-dasharray: 2 3; }

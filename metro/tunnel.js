@@ -10,7 +10,7 @@ const PHASE = {
 };
 const SPEED_RAMP = ["#dbe4f7", "#9fb3e6", "#5f7fd3", "#2f4fb8", "#1b2f7a"]; // one hue, light -> dark
 const UNIT = 100; // metres per scene unit
-const KMH = (window.getLang && getLang() === "tr") ? "km/s" : "km/h";
+const KMH = (window.getLang && getLang() === "tr") ? "km/h" : "km/h";
 const pc = (s) => (window.getLang && getLang() === "tr" ? "%" + s : s + "%");
 const lang = () => (window.getLang ? getLang() : "en");
 const tt = (en, tr) => (window.t ? t(en, tr) : en);
@@ -206,7 +206,9 @@ if (renderer) {
   resize();
 
   let tekirFrame = "", tekirTick = 0;
+  let onScreen = true, frameId = 0;
   function frame(now) {
+    frameId = 0;
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     advance(dt);
@@ -237,12 +239,17 @@ if (renderer) {
       tekirFrame = sprite;
     }
     document.getElementById("hudtxt").innerHTML = stopped
-      ? `<b>${(ST.find((x) => Math.abs(x.s - s) < 1) || ST[0]).id}</b> · ${tt("standing at the platform", "perona yanaşmış")}`
+      ? `<b>${(ST.find((x) => Math.abs(x.s - s) < 1) || ST[0]).id}</b> · ${tt("standing at the platform", "peronda duruyor")}`
       : `<b>${nf(q.v)} ${KMH}</b> · <span class="ph ph-${q.ph}">${tt(PHASE[q.ph].en, PHASE[q.ph].tr)}</span><br>` +
         `${q.a >= 0 ? "+" : ""}${nf(q.a, 2)} m/s² · ${sr.frm} → ${sr.to} · ${tt("grade", "eğim")} ${pc(nf(sr.grade_pct, 1))}`;
-    requestAnimationFrame(frame);
+    if (onScreen) frameId = requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  frameId = requestAnimationFrame(frame);
+  // no point drawing 3D nobody can see; pick up where it left off on return
+  new IntersectionObserver(([e]) => {
+    onScreen = e.isIntersecting;
+    if (onScreen && !frameId) { last = performance.now(); frameId = requestAnimationFrame(frame); }
+  }).observe(host);
 
   // controls
   document.getElementById("exag").addEventListener("input", (e) => {
@@ -259,14 +266,14 @@ if (renderer) {
   const pb = document.getElementById("playpause");
   pb.addEventListener("click", () => {
     playing = !playing;
-    pb.textContent = playing ? tt("Pause", "Durdur") : tt("Play", "Oynat");
+    pb.textContent = playing ? tt("Pause", "Duraklat") : tt("Play", "Oynat");
     pb.setAttribute("aria-pressed", String(!playing));
   });
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) pb.click();
 } else {
   host.classList.add("nogl");
   host.innerHTML = `<p>${tt("Your browser can't draw the 3D view (WebGL is off). The height and speed charts below show the same data.",
-    "Tarayıcın 3B görünümü çizemiyor (WebGL kapalı). Aşağıdaki yükseklik ve hız grafikleri aynı veriyi gösteriyor.")}</p>`;
+    "Tarayıcınız 3D görünümü çizemiyor (WebGL kapalı). Aşağıdaki yükseklik ve hız çizelgeleri aynı verileri gösteriyor.")}</p>`;
   hud.hidden = true;
 }
 
@@ -295,7 +302,7 @@ function axisX(h) {
     g += `<g><circle cx="${xs(s.s)}" cy="${ys(s.z_rail)}" r="5" class="${est ? "dot est" : "dot"}"/><circle cx="${xs(s.s)}" cy="${ys(s.z_rail)}" r="13" fill="transparent"/>` +
       `<title>${s.id}: ${tt("rail", "ray")} ${s.z_rail > 0 ? "+" : ""}${nf(s.z_rail, 1)} m${est ? tt(" (estimated)", " (tahmini)") : ""} · ${tt("ground", "zemin")} ${s.z_ground > 0 ? "+" : ""}${nf(s.z_ground)} m</title></g>`;
   });
-  document.getElementById("hchart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${tt("Rail height and ground height at each station, relative to S1", "Her istasyonda ray ve zemin yüksekliği, S1'e göre")}">${g}</svg>`;
+  document.getElementById("hchart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${tt("Rail height and ground height at each station, relative to S1", "S1'e göre her istasyondaki ray ve zemin yüksekliği")}">${g}</svg>`;
 })();
 
 // speed along the track, coloured by phase (identity also given by the labels in the legend)
@@ -318,7 +325,7 @@ function axisX(h) {
     g += `<rect x="${xs(s0)}" y="${T}" width="${xs(s0 + 100) - xs(s0)}" height="${H - T - B}" fill="transparent"><title>${nf((s0 + 50) / 1000, 2)} km · ${nf(q.v)} ${KMH} · ${tt(PHASE[q.ph].en, PHASE[q.ph].tr)}</title></rect>`;
   }
   g += `<text x="${L - 8}" y="${T + 4}" class="ax" text-anchor="end">${KMH}</text>`;
-  document.getElementById("vchart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${tt("Measured speed along the tunnel, coloured by what the train was doing", "Tünel boyunca ölçülen hız, trenin ne yaptığına göre renkli")}">${g}</svg>`;
+  document.getElementById("vchart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${tt("Measured speed along the tunnel, coloured by what the train was doing", "Tünel boyunca ölçülen hız, trenin ne yaptığına göre renklendirilmiş")}">${g}</svg>`;
 })();
 
 // braking energy per stretch: motion energy at the start of slowing + height lost (or gained) while slowing
@@ -339,13 +346,13 @@ function axisX(h) {
     g += `<text x="${xv(Math.max(r.ke, r.ke + r.pe)) + 8}" y="${y + 15}" class="val">${nf(net)}</text>`;
     g += `<rect x="0" y="${y}" width="${w}" height="${rowH - 2}" fill="transparent"><title>${r.id}: ${tt("slowing from", "yavaşlama başlangıcı")} ${nf(r.from)} ${KMH} · ${tt("motion", "hareket")} ${nf(r.ke)} J/kg · ${tt("height", "yükseklik")} ${r.pe >= 0 ? "+" : ""}${nf(r.pe)} J/kg · ${tt("brakes", "frenler")} ≈ ${nf(net)} J/kg</title></rect>`;
   });
-  g += `<text x="${x1 + 70}" y="${h - 8}" class="ax" text-anchor="end">J/kg = kJ ${tt("per tonne", "/ ton")}</text>`;
-  document.getElementById("echart").innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${tt("Energy the brakes absorb on each stretch, split into motion and height", "Her aralıkta frenlerin emdiği enerji, hareket ve yükseklik olarak")}">${g}</svg>`;
+  g += `<text x="${x1 + 70}" y="${h - 8}" class="ax" text-anchor="end">J/kg = kJ ${tt("per tonne", "ton başına")}</text>`;
+  document.getElementById("echart").innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${tt("Energy the brakes absorb on each stretch, split into motion and height", "Frenlerin her aralıkta emdiği enerji, hareket ve yükseklik olarak ayrılmış")}">${g}</svg>`;
 })();
 
 // tables
 (function tables() {
   const q = (s) => s === "good" ? tt("good", "iyi") : tt("rough", "kaba");
-  document.getElementById("vtab").innerHTML = SR.map((r) => `<tr><td>${r.frm} → ${r.to}</td><td>${nf(r.gyro_turn_deg, 1)}°</td><td>${nf(r.osm_turn_deg, 1)}°</td><td>${nf(r.max_offset_m)} m</td><td>${r.dz_m > 0 ? "+" : ""}${nf(r.dz_m, 1)} m${ST.find((s) => s.id === r.to).est ? ` <span class="muted">${tt("est.", "tah.")}</span>` : ""}</td><td>${q(r.quality)}</td></tr>`).join("");
+  document.getElementById("vtab").innerHTML = SR.map((r) => `<tr><td>${r.frm} → ${r.to}</td><td>${nf(r.gyro_turn_deg, 1)}°</td><td>${nf(r.osm_turn_deg, 1)}°</td><td>${nf(r.max_offset_m)} m</td><td>${r.dz_m > 0 ? "+" : ""}${nf(r.dz_m, 1)} m${ST.find((s) => s.id === r.to).est ? ` <span class="muted">${tt("est.", "tahmini")}</span>` : ""}</td><td>${q(r.quality)}</td></tr>`).join("");
   document.getElementById("mtab").innerHTML = SR.map((r) => `<tr><td>${r.frm} → ${r.to}</td><td>${nf(r.length_m)} m</td><td>${pc((r.grade_pct > 0 ? "+" : "") + nf(r.grade_pct, 1))}</td><td>${nf(r.peak_kmh)}</td><td>${nf(r.traction_peak, 2)}</td><td>${nf(r.braking_peak, 2)}</td><td>${nf(r.jerk_start, 1)} / ${nf(r.jerk_stop, 1)}</td><td>${nf(r.vib_aw, 2)}</td></tr>`).join("");
 })();
