@@ -677,6 +677,27 @@ textarea:focus-visible,
   margin-top: 14px;
 }
 
+/* engineering cards: a picture made from the project's own data or model */
+.card-media { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; margin-bottom: 20px; border-radius: 14px; border: 1px solid var(--line); }
+.card-chart { float: right; width: 40%; margin: 0 0 12px 32px; }
+.card-hero .card-metrics { clear: both; }
+.card-chart text { font-size: 13px; fill: var(--muted); }
+.card-chart .cc-strong { font-weight: 700; fill: var(--plum); }
+.card-chart path { fill: none; stroke-linejoin: round; }
+.card-traces { display: block; width: 100%; aspect-ratio: 2 / 1; margin-bottom: 20px; }
+.card-traces text { font-size: 13px; fill: var(--muted); }
+.card-traces .ct-name { font-weight: 700; fill: var(--text); }
+.card-traces path { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.ct-0 { stroke: var(--text); }
+.ct-1 { stroke: var(--cobalt); }
+.ct-2 { stroke: var(--gold); }
+.cc-main { stroke: var(--plum); stroke-width: 2.6; }
+.cc-other { stroke: #b9b1bf; stroke-width: 1.6; }
+.cc-grid { stroke: var(--line); }
+.cc-mark { stroke: var(--plum); stroke-dasharray: 3 3; }
+.cc-dot { fill: var(--plum); }
+@media (max-width: 860px) { .card-chart { float: none; width: 100%; margin: 0 0 18px; } }
+
 .card-link {
   display: inline-block;
   margin-top: 18px;
